@@ -228,7 +228,7 @@
         attribution: '<a href="https://openfreemap.org">OpenFreeMap</a> &copy; <a href="https://www.openmaptiles.org/">OpenMapTiles</a> &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
       }).addTo(map);
       const gl = tiles.getMaplibreMap();
-      gl.once('load', () => { const first = !tilesOk; tilesOk = true; hideTowns(); if (first) fitDay(); });
+      gl.once('load', () => { const first = !tilesOk; tilesOk = true; hideTowns(); if (first) { map.invalidateSize(); fitDay(); setTimeout(fitDay, 350); } });
       gl.on('error', () => { if (!tilesOk) showTowns(); });
     } catch { showTowns(); }
     if (!navigator.onLine) showTowns();
@@ -239,6 +239,7 @@
     map = L.map('map', { zoomControl: false, attributionControl: true, scrollWheelZoom: false });
     $('#map').addEventListener('wheel', e => { if (e.ctrlKey || e.metaKey) map.scrollWheelZoom.enable(); else map.scrollWheelZoom.disable(); }, { passive: true });
     map.setView([40.85, 17.25], 8);
+    window.PUGLIA_MAP = map;
     L.control.zoom({ position: 'bottomright' }).addTo(map);
     map.createPane('land').style.zIndex = 150;
     if (window.LAND) L.geoJSON(window.LAND, { className: 'land', interactive: false, pane: 'land', renderer: L.svg({ pane: 'land' }) }).addTo(map);
