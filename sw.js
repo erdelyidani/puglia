@@ -1,6 +1,6 @@
 /* Offline működés: az app maga előre letöltődik, a térképcsempék és a többi
    tartalom az első megnyitáskor elmentődik. Új verziónál növeld a VERSION-t. */
-const VERSION = 'puglia-v6';
+const VERSION = 'puglia-v7';
 const SHELL = [
   './',
   'index.html',
@@ -94,7 +94,7 @@ self.addEventListener('fetch', e => {
   // Az app saját fájljai: hálózat elsőként (hogy a frissítés megjelenjen), offline a mentett.
   if (url.origin === location.origin) {
     e.respondWith(
-      fetch(req).then(res => {
+      fetch(req, { cache: 'no-cache' }).then(res => {
         if (res.ok) caches.open(VERSION).then(c => c.put(req, res.clone()));
         return res;
       }).catch(() => caches.match(req, { ignoreSearch: true }).then(r => r || caches.match('index.html')))
