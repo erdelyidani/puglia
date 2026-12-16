@@ -34,13 +34,24 @@ window.ADMIN = (() => {
   }
 
   /* ---------- Állapot ---------- */
+  // A szerkesztett alapadat (rev) felülírja az eszközön mentett régebbi sort, az újakat hozzáadja
+  function mergeContrib(saved) {
+    if (!saved) return D.contributors.map(c => ({ ...c }));
+    const out = saved.map(c => ({ ...c }));
+    D.contributors.forEach(c => {
+      const i = out.findIndex(x => x.id === c.id);
+      if (i < 0) out.push({ ...c });
+      else if ((out[i].rev || 0) < (c.rev || 0)) out[i] = { ...c };
+    });
+    return out;
+  }
   function loadState() {
     let s = {};
     try { s = JSON.parse(store.get(LKEY) || '{}'); } catch { s = {}; }
     S = {
       checks: s.checks || {},
       actual: s.actual || {},
-      contrib: Array.isArray(s.contrib) ? s.contrib : D.contributors.map(c => ({ ...c })),
+      contrib: mergeContrib(Array.isArray(s.contrib) ? s.contrib : null),
       dates: s.dates || { ...D.plannedDates },
       notes: s.notes || ''
     };
