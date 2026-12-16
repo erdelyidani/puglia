@@ -1,10 +1,11 @@
 /* Offline működés: az app maga előre letöltődik, a térképcsempék és a többi
    tartalom az első megnyitáskor elmentődik. Új verziónál növeld a VERSION-t. */
-const VERSION = 'puglia-v2';
+const VERSION = 'puglia-v3';
 const SHELL = [
   './', 'index.html', 'manifest.webmanifest',
   'css/fonts.css', 'css/app.css', 'js/app.js', 'data/trip.js', 'data/land.js',
   'vendor/leaflet/leaflet.js', 'vendor/leaflet/leaflet.css',
+  'vendor/maplibre/maplibre-gl.js', 'vendor/maplibre/maplibre-gl.css', 'vendor/maplibre/leaflet-maplibre-gl.js',
   'icons/tile.svg', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png',
   'fonts/bodoni-moda-latin-400-normal.woff2', 'fonts/bodoni-moda-latin-ext-400-normal.woff2',
   'fonts/bodoni-moda-latin-500-normal.woff2', 'fonts/bodoni-moda-latin-ext-500-normal.woff2',
@@ -16,7 +17,7 @@ const SHELL = [
   'fonts/atkinson-hyperlegible-latin-400-italic.woff2', 'fonts/atkinson-hyperlegible-latin-ext-400-italic.woff2'
 ];
 const TILES = 'puglia-tiles';
-const MAX_TILES = 1500;
+const MAX_TILES = 3000;
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(VERSION).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
@@ -41,8 +42,8 @@ self.addEventListener('fetch', e => {
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
 
-  // Térképcsempék: ha már megvan, onnan; különben letölti és elmenti.
-  if (url.hostname.endsWith('basemaps.cartocdn.com')) {
+  // Térkép (stílus, csempék, betűk): ha már megvan, onnan; különben letölti és elmenti.
+  if (url.hostname === 'tiles.openfreemap.org') {
     e.respondWith(caches.open(TILES).then(async c => {
       const hit = await c.match(req);
       if (hit) return hit;

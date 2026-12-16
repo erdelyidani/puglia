@@ -49,6 +49,6 @@ Ezek a 2. körben PIN-kód mögé kerülnek (Supabase).
 ## Felhasznált dolgok
 
 - Betűk: Bodoni Moda (címek), Atkinson Hyperlegible (szöveg) – SIL Open Font License, a `fonts/` mappában.
-- Térkép: Leaflet 1.9.4 (`vendor/leaflet`), csempék: © OpenStreetMap, © CARTO.
+- Térkép: Leaflet 1.9.4 + MapLibre GL 4.7.1 (`vendor/`), alaptérkép: OpenFreeMap (positron / dark), © OpenMapTiles, © OpenStreetMap – ugyanaz, mint a Garage-ban, API-kulcs nélkül.
 - Tartalék térkép: Natural Earth 1:10m partvonal (közkincs), `data/land.js`. Ha az utcatérkép nem tölt be
   (nincs net, vagy a claude.ai-os előnézet), ez látszik városnevekkel, regionális nézetben.
