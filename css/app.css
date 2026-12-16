@@ -366,3 +366,9 @@ a { color: var(--accent); }
   --a-wall: #FFFFFF; --a-shade: #C9D6E3; --a-win: #1458A8; --a-stone: #EBD9B4; --a-stone2: #DCC496;
   --a-roof: #8C929A; --a-field: #9AA65A; --a-field2: #6F7D33; --a-olive: #5E6B2F; --a-trunk: #6B5238;
 }
+
+/* Széles képernyőn a nap képe ne nagyítódjon szét */
+@media (min-width: 720px) {
+  .day-art { height: 240px; display: flex; justify-content: center; }
+  .day-art .art { width: auto; height: 100%; aspect-ratio: 360 / 220; }
+}
