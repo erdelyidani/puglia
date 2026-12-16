@@ -34,76 +34,91 @@ window.TRIP = {
 
   days: [
     {
-      title: "Megérkezés Bariba",
+      title: "Megérkezés Bariba", photo: "bari",
       summary: "Délelőtt landolás, délután séta az óvárosban, este vonattal a szállásra.",
       stops: [
-        { time: "Délelőtt", name: "Bari repülőtér", lat: 41.1389, lng: 16.7606,
+        { time: "Délelőtt", name: "Bari repülőtér", photo: "bariSea", lat: 41.1389, lng: 16.7606,
           text: "A reptérről vonat visz a belvárosba (Bari Centrale), onnan gyalog az óváros." },
-        { time: "Délután", name: "Szent Miklós-bazilika", lat: 41.1306, lng: 16.8703,
+        { time: "Délután", name: "Szent Miklós-bazilika", photo: "bari", lat: 41.1306, lng: 16.8703,
           text: "Itt őrzik Szent Miklós ereklyéit. Az óváros (Bari Vecchia) közepén áll, a tenger mellett." },
-        { time: "Délután", name: "Strada Arco Basso", lat: 41.1291, lng: 16.8689,
+        { time: "Délután", name: "Strada Arco Basso", photo: "orecchiette", lat: 41.1291, lng: 16.8689,
           text: "Az asszonyok a házuk előtt, kis asztalokon gyúrják az orecchiettét. Vásárolni is lehet tőlük." },
-        { time: "Este", name: "Vonattal a szállásra", lat: 41.1177, lng: 16.8696,
+        { time: "Este", name: "Vonattal a szállásra", photo: "monopoli", lat: 41.1177, lng: 16.8696,
           text: "Bari Centrale állomásról fél-háromnegyed óra Polignanóig vagy Monopoliig." }
       ]
     },
     {
-      title: "Polignano és a főzőkurzus",
+      title: "Polignano és a főzőkurzus", photo: "polignano",
       summary: "Délelőtt a sziklára épült óváros, délután orecchiette-készítés vacsorával.",
       stops: [
-        { time: "Délelőtt", name: "Lama Monachile-öböl", lat: 40.9960, lng: 17.2190,
+        { time: "Délelőtt", name: "Lama Monachile-öböl", photo: "polignano", lat: 40.9960, lng: 17.2190,
           text: "A két szikla közé zárt kis öböl, a város képeslapra illő látképe. A hídról a legszebb." },
-        { time: "Délelőtt", name: "Domenico Modugno szobra", lat: 40.9985, lng: 17.2203,
+        { time: "Délelőtt", name: "Domenico Modugno szobra", photo: "modugno", lat: 40.9985, lng: 17.2203,
           text: "A „Volare” énekese Polignanóban született. A szobra a tengerre néz, széttárt karokkal." },
-        { time: "Délután", name: "Orecchiette-főzőkurzus", lat: 40.9952, lng: 17.2185,
+        { time: "Délután", name: "Orecchiette-főzőkurzus", photo: "orecchiette2", lat: 40.9952, lng: 17.2185,
           text: "Kb. két óra tésztagyúrás helyi szakácsokkal, utána közös vacsora borral. Anyának szól, de közös program." }
       ]
     },
     {
-      title: "Alberobello és Matera",
+      title: "Alberobello és Matera", photo: "alberobello",
       summary: "A trullók városa, aztán a sziklába vájt barlangváros. A legtöbb gyaloglás ma lesz.",
       stops: [
-        { time: "Délelőtt", name: "Alberobello, Rione Monti", lat: 40.7815, lng: 17.2370,
+        { time: "Délelőtt", name: "Alberobello, Rione Monti", photo: "alberobello", lat: 40.7815, lng: 17.2370,
           text: "Több száz kúpos tetejű kőház, a trullók. UNESCO-világörökség." },
-        { time: "Délután", name: "Matera, a Sassi", lat: 40.6665, lng: 16.6105,
+        { time: "Délután", name: "Matera, a Sassi", photo: "matera", lat: 40.6665, lng: 16.6105,
           text: "Sziklába vájt házak és templomok egy szurdok oldalán. Sok a lépcső, kényelmes cipő kell." },
-        { time: "Naplemente", name: "Kilátó a Sassira", lat: 40.6640, lng: 16.6145,
+        { time: "Naplemente", name: "Kilátó a Sassira", photo: "materaNight", lat: 40.6640, lng: 16.6145,
           text: "Estére kigyúlnak a fények a barlangházakban. Ezt a látványt érdemes megvárni." }
       ]
     },
     {
-      title: "Monopoli és Ostuni",
+      title: "Monopoli és Ostuni", photo: "monopoli",
       summary: "Lassú délelőtt a kikötőben, délután a fehér város.",
       stops: [
-        { time: "Délelőtt", name: "Monopoli, régi kikötő", lat: 40.9530, lng: 17.3050,
+        { time: "Délelőtt", name: "Monopoli, régi kikötő", photo: "monopoli", lat: 40.9530, lng: 17.3050,
           text: "Kék halászcsónakok, várfal a tenger mellett, kávé a kikötőben." },
-        { time: "Délután", name: "Ostuni óváros", lat: 40.7330, lng: 17.5790,
+        { time: "Délután", name: "Ostuni óváros", photo: "ostuni", lat: 40.7330, lng: 17.5790,
           text: "A dombra épült, hófehérre meszelt város. Rövid vonatút, naplementekor a legszebb." }
       ]
     },
     {
-      title: "Lecce és a születésnapi vacsora",
+      title: "Lecce és a születésnapi vacsora", photo: "lecce",
       summary: "A „déli Firenze” barokk utcái, este ünnepi vacsora.",
       stops: [
-        { time: "Délelőtt", name: "Santa Croce-bazilika", lat: 40.3546, lng: 18.1730,
+        { time: "Délelőtt", name: "Santa Croce-bazilika", photo: "lecce", lat: 40.3546, lng: 18.1730,
           text: "A lecce-i barokk csúcsa: a homlokzat minden centiméterét kőfaragások borítják." },
-        { time: "Délután", name: "Piazza Sant'Oronzo", lat: 40.3530, lng: 18.1720,
+        { time: "Délután", name: "Piazza Sant'Oronzo", photo: "lecce2", lat: 40.3530, lng: 18.1720,
           text: "A főtéren egy római amfiteátrum fele áll. A közeli cukrászdákban érdemes megkóstolni a pasticciottót." },
-        { time: "Este", name: "Születésnapi vacsora", lat: 40.9560, lng: 17.3010,
+        { time: "Este", name: "Születésnapi vacsora", photo: "hero", lat: 40.9560, lng: 17.3010,
           text: "Ünnepi vacsora egy jobb étteremben, a szállás közelében. A keretből erre is jut." }
       ]
     },
     {
-      title: "Hazaút",
+      title: "Hazaút", photo: "bariSea",
       summary: "Vonattal vissza Bariba, aztán repülő haza.",
       stops: [
-        { time: "Délelőtt", name: "Vonat Bariba", lat: 41.1177, lng: 16.8696,
+        { time: "Délelőtt", name: "Vonat Bariba", photo: "bariSea", lat: 41.1177, lng: 16.8696,
           text: "Érdemes bő időt hagyni a reptérig: a vonat Bari Centraléról megy tovább a reptérre." },
-        { time: "Délután", name: "Bari repülőtér", lat: 41.1389, lng: 16.7606,
+        { time: "Délután", name: "Bari repülőtér", photo: "bariSea", lat: 41.1389, lng: 16.7606,
           text: "Közvetlen járat Budapestre, kb. 1 óra 45 perc." }
       ]
     }
   ],
+
+  // Helyek a kezdőlapon (kerek fotók)
+  places: [
+    { name: "Polignano", photo: "hero", day: 2, text: "Sziklára épült fehér óváros, alatta a Lama Monachile kis öble. A „Volare” énekesének szülővárosa." },
+    { name: "Bari", photo: "bari", day: 1, text: "Az érkezés városa: Szent Miklós-bazilika, az óváros sikátorai és az orecchiettét gyúró asszonyok." },
+    { name: "Alberobello", photo: "alberobello", day: 3, text: "Több mint ezer kúpos tetejű trullo egy dombon. UNESCO-világörökség." },
+    { name: "Matera", photo: "matera", day: 3, text: "Sziklába vájt barlangváros egy szurdok oldalán, este ezer kis fénnyel." },
+    { name: "Monopoli", photo: "monopoli", day: 4, text: "A szállás városa: régi kikötő kék csónakokkal, várfal a tenger mellett." },
+    { name: "Ostuni", photo: "ostuni", day: 4, text: "A „fehér város” egy dombtetőn, naplementekor a legszebb." },
+    { name: "Lecce", photo: "lecce", day: 5, text: "A „déli Firenze”: mézszínű barokk homlokzatok és a pasticciotto." },
+    { name: "Orecchiette", photo: "orecchiette2", day: 2, text: "A „kis fül” tészta, amit a főzőkurzuson együtt gyúrtok." }
+  ],
+
+  // Májusi időjárás (Polignano a Mare, havi átlag)
+  weather: { high: 21, low: 15, note: "Többnyire napos, kellemes, a kora nyári hőség előtt." },
 
   // Foglalások. done: true, ha már megvan.
   bookings: [

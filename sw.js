@@ -1,6 +1,6 @@
 /* Offline működés: az app maga előre letöltődik, a térképcsempék és a többi
    tartalom az első megnyitáskor elmentődik. Új verziónál növeld a VERSION-t. */
-const VERSION = 'puglia-v5';
+const VERSION = 'puglia-v6';
 const SHELL = [
   './',
   'index.html',
@@ -8,10 +8,10 @@ const SHELL = [
   'css/fonts.css',
   'css/app.css',
   'css/admin.css',
-  'js/art.js',
   'js/admin.js',
   'js/app.js',
   'data/trip.js',
+  'data/photos.js',
   'data/land.js',
   'data/admin.enc.js',
   'vendor/leaflet/leaflet.js',
@@ -23,6 +23,8 @@ const SHELL = [
   'icons/icon-192.png',
   'icons/icon-512.png',
   'icons/apple-touch-icon.png',
+  'fonts/archivo-latin-ext-wdth-normal.woff2',
+  'fonts/archivo-latin-wdth-normal.woff2',
   'fonts/bodoni-moda-latin-400-italic.woff2',
   'fonts/bodoni-moda-latin-400-normal.woff2',
   'fonts/bodoni-moda-latin-500-italic.woff2',
@@ -32,16 +34,11 @@ const SHELL = [
   'fonts/bodoni-moda-latin-ext-400-normal.woff2',
   'fonts/bodoni-moda-latin-ext-500-italic.woff2',
   'fonts/bodoni-moda-latin-ext-500-normal.woff2',
-  'fonts/bodoni-moda-latin-ext-700-normal.woff2',
-  'fonts/titillium-web-latin-400-normal.woff2',
-  'fonts/titillium-web-latin-600-normal.woff2',
-  'fonts/titillium-web-latin-700-normal.woff2',
-  'fonts/titillium-web-latin-ext-400-normal.woff2',
-  'fonts/titillium-web-latin-ext-600-normal.woff2',
-  'fonts/titillium-web-latin-ext-700-normal.woff2'
+  'fonts/bodoni-moda-latin-ext-700-normal.woff2'
 ];
 const TILES = 'puglia-tiles';
 const MAX_TILES = 3000;
+const PHOTOS = 'puglia-photos';
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(VERSION).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
@@ -50,7 +47,7 @@ self.addEventListener('install', e => {
 self.addEventListener('activate', e => {
   e.waitUntil(
     caches.keys()
-      .then(keys => Promise.all(keys.filter(k => k !== VERSION && k !== TILES).map(k => caches.delete(k))))
+      .then(keys => Promise.all(keys.filter(k => k !== VERSION && k !== TILES && k !== PHOTOS).map(k => caches.delete(k))))
       .then(() => self.clients.claim())
   );
 });
@@ -74,6 +71,20 @@ self.addEventListener('fetch', e => {
       try {
         const res = await fetch(req);
         if (res.ok || res.type === 'opaque') { c.put(req, res.clone()); trimTiles(); }
+        return res;
+      } catch { return new Response('', { status: 504 }); }
+    }));
+    return;
+  }
+
+  // Fotók (Wikimedia Commons): az első megtekintés után offline is megvannak.
+  if (url.hostname === 'upload.wikimedia.org') {
+    e.respondWith(caches.open(PHOTOS).then(async c => {
+      const hit = await c.match(req);
+      if (hit) return hit;
+      try {
+        const res = await fetch(req);
+        if (res.ok) c.put(req, res.clone());
         return res;
       } catch { return new Response('', { status: 504 }); }
     }));

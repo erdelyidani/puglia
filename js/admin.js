@@ -288,7 +288,7 @@ window.ADMIN = (() => {
           <p class="note" id="adExportNote">Ha bemásolod nekem a chatbe, beépítem az alapadatokba, és minden eszközön látszani fog.</p>
         </div>
       </div>`;
-    document.querySelectorAll('.tab').forEach(t => t.removeAttribute('aria-current'));
+    document.querySelectorAll('.tn, .dk').forEach(t => t.removeAttribute('aria-current'));
   }
 
   /* ---------- Események (delegálva) ---------- */
