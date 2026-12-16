@@ -179,5 +179,29 @@ window.PHOTOS = {
   "lic": "CC BY-SA 4.0",
   "licUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
   "page": "https://commons.wikimedia.org/wiki/File:Alberobello_con_il_drone.jpg"
+ },
+ "wine": {
+  "s": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/46/Primitivo_2.jpg/500px-Primitivo_2.jpg",
+  "m": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/46/Primitivo_2.jpg/960px-Primitivo_2.jpg",
+  "l": "https://upload.wikimedia.org/wikipedia/commons/4/46/Primitivo_2.jpg",
+  "w": 1200,
+  "h": 1600,
+  "cap": "Primitivo-fürtök Pugliában",
+  "by": "Saggittarius A",
+  "lic": "CC BY-SA 4.0",
+  "licUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "page": "https://commons.wikimedia.org/wiki/File:Primitivo_2.jpg"
+ },
+ "beer": {
+  "s": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7c/Pilsner_Urquell_mug.jpg/500px-Pilsner_Urquell_mug.jpg",
+  "m": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7c/Pilsner_Urquell_mug.jpg/960px-Pilsner_Urquell_mug.jpg",
+  "l": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7c/Pilsner_Urquell_mug.jpg/1920px-Pilsner_Urquell_mug.jpg",
+  "w": 4912,
+  "h": 3264,
+  "cap": "Egy korsó Pilsner Urquell",
+  "by": "martavasco (Flickr)",
+  "lic": "CC BY-SA 2.0",
+  "licUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "page": "https://commons.wikimedia.org/wiki/File:Pilsner_Urquell_mug.jpg"
  }
 };

@@ -257,7 +257,7 @@ window.ADMIN = (() => {
         <h4>${esc(p.name)}</h4>
         <p class="ad-price">${esc(p.price)}</p>
         <p>${esc(p.note)}</p>
-        ${linkBtns([['Megnyitás', p.url]])}
+        ${p.url ? linkBtns([['Megnyitás', p.url]]) : ''}
       </li>`).join('')}</ul>`;
   }
 

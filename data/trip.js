@@ -35,7 +35,7 @@ window.TRIP = {
   days: [
     {
       title: "Megérkezés Bariba", photo: "bari",
-      summary: "Délelőtt landolás, délután séta az óvárosban, este vonattal a szállásra.",
+      summary: "Délelőtt landolás, délután séta az óvárosban, este egy cseh sör, aztán vonattal a szállásra.",
       stops: [
         { time: "Délelőtt", name: "Bari repülőtér", photo: "bariSea", lat: 41.1389, lng: 16.7606,
           text: "A reptérről vonat visz a belvárosba (Bari Centrale), onnan gyalog az óváros." },
@@ -43,6 +43,8 @@ window.TRIP = {
           text: "Itt őrzik Szent Miklós ereklyéit. Az óváros (Bari Vecchia) közepén áll, a tenger mellett." },
         { time: "Délután", name: "Strada Arco Basso", photo: "orecchiette", lat: 41.1291, lng: 16.8689,
           text: "Az asszonyok a házuk előtt, kis asztalokon gyúrják az orecchiettét. Vásárolni is lehet tőlük." },
+        { time: "Este", name: "Opus Pistorum, sör az óvárosban", photo: "beer", lat: 41.12825, lng: 16.87302,
+          text: "Boltíves, félhomályos kocsma a Piazza Mercantile mellett (Via Re Manfredi 17), csapolt Pilsner Urquell-lel. Egy korsó, aztán irány a vonat." },
         { time: "Este", name: "Vonattal a szállásra", photo: "monopoli", lat: 41.1177, lng: 16.8696,
           text: "Bari Centrale állomásról fél-háromnegyed óra Polignanóig vagy Monopoliig." }
       ]
@@ -61,10 +63,12 @@ window.TRIP = {
     },
     {
       title: "Alberobello és Matera", photo: "alberobello",
-      summary: "A trullók városa, aztán a sziklába vájt barlangváros. A legtöbb gyaloglás ma lesz.",
+      summary: "A trullók városa borkóstolóval, aztán a sziklába vájt barlangváros. A legtöbb gyaloglás ma lesz.",
       stops: [
         { time: "Délelőtt", name: "Alberobello, Rione Monti", photo: "alberobello", lat: 40.7815, lng: 17.2370,
           text: "Több száz kúpos tetejű kőház, a trullók. UNESCO-világörökség." },
+        { time: "Délben", name: "Borkóstoló: Cantina Museo Albea", photo: "wine", lat: 40.78693, lng: 17.24234,
+          text: "Régi pince és bormúzeum a trullók között (Via Due Macelli 8). Kb. 1,5 óra: pince, múzeum, 3 helyi bor taralli mellé. Fejenként 25 €, előre foglalni." },
         { time: "Délután", name: "Matera, a Sassi", photo: "matera", lat: 40.6665, lng: 16.6105,
           text: "Sziklába vájt házak és templomok egy szurdok oldalán. Sok a lépcső, kényelmes cipő kell." },
         { time: "Naplemente", name: "Kilátó a Sassira", photo: "materaNight", lat: 40.6640, lng: 16.6145,
@@ -73,12 +77,18 @@ window.TRIP = {
     },
     {
       title: "Monopoli és Ostuni", photo: "monopoli",
-      summary: "Lassú délelőtt a kikötőben, délután a fehér város.",
+      summary: "Kikötő, lemezbolt és borkóstoló, délután a fehér város, este pugliai sör.",
       stops: [
         { time: "Délelőtt", name: "Monopoli, régi kikötő", photo: "monopoli", lat: 40.9530, lng: 17.3050,
           text: "Kék halászcsónakok, várfal a tenger mellett, kávé a kikötőben." },
+        { time: "Délelőtt", name: "Disco Shop Detommaso, lemezbolt", photo: "monopoli", lat: 40.95405, lng: 17.29888,
+          text: "Bakelit- és hifibolt 1986 óta, a Via Muzio Sforza 7/A alatt, pár percre a kikötőtől. Egy olasz lemez lehet az út emléke." },
+        { time: "Délben", name: "Borkóstoló: Masseria Spina", photo: "wine", lat: 40.95946, lng: 17.28197,
+          text: "18. századi tanyaház Monopoli szélén (Viale Aldo Moro 27). Egy órás séta a birtokon, utána sommelier vezeti a kóstolót, 3 pugliai bor. Kb. 40 €/fő, előre foglalni." },
         { time: "Délután", name: "Ostuni óváros", photo: "ostuni", lat: 40.7330, lng: 17.5790,
-          text: "A dombra épült, hófehérre meszelt város. Rövid vonatút, naplementekor a legszebb." }
+          text: "A dombra épült, hófehérre meszelt város. Rövid vonatút, naplementekor a legszebb." },
+        { time: "Este", name: "Birranova sörfőzde, Triggianello", photo: "beer", lat: 40.92675, lng: 17.16935,
+          text: "Pugliai kézműves sörfőzde és söröző Polignano és Conversano között (Via Magenta 2). Van pilsnerük (Ruffiana) és füstölt rauchbierük (Arsa). Este 19:30-tól nyit, taxival kb. negyedóra Monopoliból." }
       ]
     },
     {
@@ -89,6 +99,8 @@ window.TRIP = {
           text: "A lecce-i barokk csúcsa: a homlokzat minden centiméterét kőfaragások borítják." },
         { time: "Délután", name: "Piazza Sant'Oronzo", photo: "lecce2", lat: 40.3530, lng: 18.1720,
           text: "A főtéren egy római amfiteátrum fele áll. A közeli cukrászdákban érdemes megkóstolni a pasticciottót." },
+        { time: "Kitérő", name: "Manduria, a Primitivo múzeuma", photo: "wine", lat: 40.40588, lng: 17.63615,
+          text: "A Primitivo di Manduria hazája: föld alatti, régi pincében berendezett bormúzeum, utána kóstoló. Vonattal nehéz odajutni, csak autóval vagy szervezett túrával éri meg. Foglalni kell." },
         { time: "Este", name: "Születésnapi vacsora", photo: "hero", lat: 40.9560, lng: 17.3010,
           text: "Ünnepi vacsora egy jobb étteremben, a szállás közelében. A keretből erre is jut." }
       ]
@@ -114,6 +126,8 @@ window.TRIP = {
     { name: "Monopoli", photo: "monopoli", day: 4, text: "A szállás városa: régi kikötő kék csónakokkal, várfal a tenger mellett." },
     { name: "Ostuni", photo: "ostuni", day: 4, text: "A „fehér város” egy dombtetőn, naplementekor a legszebb." },
     { name: "Lecce", photo: "lecce", day: 5, text: "A „déli Firenze”: mézszínű barokk homlokzatok és a pasticciotto." },
+    { name: "Borok", photo: "wine", day: 3, text: "Primitivo és Negroamaro: kóstoló Alberobellóban egy bormúzeumban és Monopoli mellett egy régi tanyán." },
+    { name: "Sörök", photo: "beer", day: 1, text: "Csapolt Pilsner Urquell Bari óvárosában, és pugliai kézműves pilsner meg füstölt sör a Birranovában." },
     { name: "Orecchiette", photo: "orecchiette2", day: 2, text: "A „kis fül” tészta, amit a főzőkurzuson együtt gyúrtok." }
   ],
 
@@ -129,6 +143,8 @@ window.TRIP = {
       detail: "Vasútállomáshoz közel, reggelivel.", where: "" },
     { kind: "Program", title: "Orecchiette-főzőkurzus", done: false,
       detail: "Polignano óvárosában, kb. 2 óra, vacsorával és borral.", where: "" },
+    { kind: "Program", title: "Borkóstolók: Albea (Alberobello) és Masseria Spina (Monopoli)", done: false,
+      detail: "Mindkettő kb. 1,5–2 óra, 3 bor helyi falatokkal.", where: "" },
     { kind: "Program", title: "Alberobello és Matera", done: false,
       detail: "Egynapos szervezett túra vagy busz és vonat.", where: "" }
   ],
@@ -155,6 +171,7 @@ window.TRIP = {
     { title: "Vonatjegy", text: "A papír regionális jegyet indulás előtt érvényesíteni kell a peronon álló kis gépben. Az appban vett jegyen ez nem kell." },
     { title: "Étterem", text: "A számlán gyakran van „coperto”, ez a teríték díja, nem borravaló. Borravaló nem kötelező, kerekíteni szokás." },
     { title: "Déli pihenő", text: "Kisebb városokban sok bolt kb. 13 és 17 óra között zárva van. Az éttermek este 19:30 körül nyitnak." },
+    { title: "Peroni Bariban", text: "A Peronit 1924 óta Bariban is főzik, a város szinte a sajátjának tekinti. A klasszikus: egy hideg Peroni és focaccia a tengerparti El Chiringuito bódénál (a parton belül költözik, érdemes megnézni, hol van éppen)." },
     { title: "Konnektor", text: "A magyar dugó sok helyen jó, de érdemes vinni egy olcsó olasz (L típusú) átalakítót." },
     { title: "Cipő", text: "Matera és az óvárosok csupa lépcső és sima kő. Kényelmes, jól tapadó cipő kell." }
   ],
