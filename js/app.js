@@ -94,9 +94,10 @@
 
   /* ---------- Program és térkép ---------- */
   let map = null, tiles = null, markers = [], line = null, currentDay = 0;
-  const TILE = {
-    light: 'https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png',
-    dark: 'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png'
+  // Ugyanaz a kulcs nélküli vektoros térkép, mint a Garage-ban (OpenFreeMap).
+  const STYLE = {
+    light: 'https://tiles.openfreemap.org/styles/positron',
+    dark: 'https://tiles.openfreemap.org/styles/dark'
   };
   const TOWNS = [
     ['Bari', 41.1171, 16.8719], ['Polignano', 40.9956, 17.2186, 10], ['Monopoli', 40.9506, 17.2984],
@@ -135,16 +136,19 @@
     map.getContainer().classList.remove('no-tiles');
   }
   function setTiles() {
-    if (tiles) map.removeLayer(tiles);
-    tiles = L.tileLayer(TILE[theme], {
-      maxZoom: 19, subdomains: 'abcd',
-      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>'
-    });
-    // Ha a térképcsempék nem töltenek be (nincs net, vagy tiltja a környezet),
-    // marad a saját partvonal-térkép városnevekkel.
-    tiles.on('tileload', () => { if (!tilesOk) { tilesOk = true; hideTowns(); fitDay(); } });
-    tiles.on('tileerror', () => { if (!tilesOk) showTowns(); });
-    tiles.addTo(map);
+    if (tiles) { map.removeLayer(tiles); tiles = null; }
+    if (typeof L.maplibreGL !== 'function') { showTowns(); return; }
+    try {
+      tiles = L.maplibreGL({
+        style: STYLE[theme],
+        attribution: '<a href="https://openfreemap.org">OpenFreeMap</a> &copy; <a href="https://www.openmaptiles.org/">OpenMapTiles</a> &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+      }).addTo(map);
+      const gl = tiles.getMaplibreMap();
+      // Ha a térkép nem tölt be (nincs net, vagy tiltja a környezet),
+      // marad a saját partvonal-térkép városnevekkel.
+      gl.once('load', () => { const first = !tilesOk; tilesOk = true; hideTowns(); if (first) fitDay(); });
+      gl.on('error', () => { if (!tilesOk) showTowns(); });
+    } catch { showTowns(); }
     if (!navigator.onLine) showTowns();
   }
   function ensureMap() {
@@ -152,7 +156,9 @@
     map = L.map('map', { zoomControl: false, attributionControl: true, scrollWheelZoom: false });
     map.setView([40.85, 17.25], 8);
     L.control.zoom({ position: 'bottomright' }).addTo(map);
-    if (window.LAND) L.geoJSON(window.LAND, { className: 'land', interactive: false }).addTo(map);
+    // A tartalék partvonal a térkép ALATT van, így csak akkor látszik, ha az nem tölt be.
+    map.createPane('land').style.zIndex = 150;
+    if (window.LAND) L.geoJSON(window.LAND, { className: 'land', interactive: false, pane: 'land', renderer: L.svg({ pane: 'land' }) }).addTo(map);
     map.on('zoomend moveend', placeTowns);
     setTiles();
   }
