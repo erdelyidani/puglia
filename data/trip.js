@@ -9,7 +9,7 @@ window.TRIP = {
   // Az ajándék
   honoree: "Apa",                 // akinek a születésnapja van
   travelers: ["Apa", "Anya"],     // a beszállókártyán szereplő nevek
-  from: "a gyerekeitek",          // "Szeretettel: …"
+  from: "a család",          // "Szeretettel: …"
   birthday: "2026-12-23",
   age: 60,
 

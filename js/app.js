@@ -173,12 +173,10 @@
   let sheetDay = 1;
   function openSheet(p) {
     if (!p) return;
-    const f = ph(p.photo);
     setImg($('#sheetImg'), p.photo, '(min-width: 700px) 380px, 100vw');
     $('#sheetTitle').textContent = p.name;
     $('#sheetText').textContent = p.text;
     $('#sheetDay').textContent = `${p.day}. nap`;
-    $('#sheetCredit').textContent = f ? `Fotó: ${f.by}, ${f.lic}` : '';
     sheetDay = p.day;
     if (typeof sheet.showModal === 'function') sheet.showModal(); else sheet.setAttribute('open', '');
   }
@@ -354,9 +352,6 @@
   });
   $('#tips').innerHTML = T.tips.map(t => `<div><dt>${esc(t.title)}</dt><dd>${esc(t.text)}</dd></div>`).join('');
   $('#links').innerHTML = T.links.map(l => `<li><a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.title)}<svg aria-hidden="true"><use href="#i-ext"/></svg></a></li>`).join('');
-  $('#credits').innerHTML = Object.values(PH).map(p => `
-    <li><img src="${esc(p.s)}" alt="" loading="lazy" crossorigin="anonymous">
-      <span><b>${esc(p.cap)}</b><br><a href="${esc(p.page)}" target="_blank" rel="noopener">${esc(p.by)}</a>, <a href="${esc(p.licUrl)}" target="_blank" rel="noopener">${esc(p.lic)}</a></span></li>`).join('');
 
   /* ---------- Navigáció ---------- */
   const VIEWS = ['home', 'program', 'bookings', 'info', 'admin'];

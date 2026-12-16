@@ -14,7 +14,7 @@ Telefonra telepíthető webapp (PWA), offline is működik. Nincs build-lépés,
 
 ## Megjelenés
 
-Zsályaszürke alap, fekete pill gombok, üveghatású címkék, valódi fotók (Wikimedia Commons, szabad licenc, a forrás és a szerző a Hasznos oldal alján).
+Zsályaszürke alap, fekete pill gombok, üveghatású címkék, valódi fotók (Wikimedia Commons, szabad licenc).
 Archivo (változtatható szélességű) címek és szöveg, Bodoni Moda dőlt a logóhoz és az olasz mondatokhoz.
 Telefonon lebegő alsó menü, tableten felirattal, asztali gépen felső menü keretben. Minden érintéssel is megy: kártyák húzással lapozhatók,
 a térkép csípéssel nagyít (egérgörgővel Ctrl/Cmd mellett). Világos és sötét mód, a mozgás kikapcsolt animáció-beállításnál visszafogott.
@@ -63,7 +63,7 @@ Ezek a 2. körben PIN-kód mögé kerülnek (Supabase).
 ## Felhasznált dolgok
 
 - Betűk: Archivo (címek, szöveg), Bodoni Moda (logó, olasz mondatok) – SIL Open Font License, a `fonts/` mappában.
-- Fotók: Wikimedia Commons, a szerzők és licencek a `data/photos.js`-ben és az app Hasznos oldalán. Első megnézés után offline is elérhetők.
+- Fotók: Wikimedia Commons, a szerzők, licencek és forrásoldalak a `data/photos.js`-ben. Első megnézés után offline is elérhetők.
 - QR-kód: qrcode-generator 1.4.4 (MIT), `vendor/qrcode`.
 - Térkép: Leaflet 1.9.4 + MapLibre GL 4.7.1 (`vendor/`), alaptérkép: OpenFreeMap (positron / dark), © OpenMapTiles, © OpenStreetMap – ugyanaz, mint a Garage-ban, API-kulcs nélkül.
 - Tartalék térkép: Natural Earth 1:10m partvonal (közkincs), `data/land.js`. Ha az utcatérkép nem tölt be

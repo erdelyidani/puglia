@@ -1,4 +1,4 @@
-/* Fotók: Wikimedia Commons, szabad licenccel. A szerzők és licencek a Hasznos fülön, a „Fotók” résznél. */
+/* Fotók: Wikimedia Commons, szabad licenccel. Minden képnél: szerző (by), licenc (lic) és forrásoldal (page). */
 window.PHOTOS = {
  "hero": {
   "s": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6b/Lama_Monachile.jpg/500px-Lama_Monachile.jpg",
