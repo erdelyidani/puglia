@@ -22,6 +22,11 @@ window.TRIP = {
   route: { fromCode: "BUD", fromCity: "Budapest", toCode: "BRI", toCity: "Bari" },
   base: "Monopoli vagy Polignano a Mare",
 
+  // A képeslap hátoldalán lévő szöveg
+  postcard:
+    "Tavasszal Anyával Pugliába utaztok: hat nap tenger, fehér városok, trullók, " +
+    "Matera barlangvárosa és egy délután a konyhában, orecchiettét gyúrni.",
+
   intro:
     "Hat nap a csizma sarkán: fehérre meszelt városok, sziklára épült óváros, " +
     "trullók és Matera barlangvárosa. Közben egy délután a konyhában is, " +

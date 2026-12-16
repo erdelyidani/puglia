@@ -16,6 +16,11 @@
   fill('[data-travelers]', joinNames(T.travelers));
   fill('[data-month]', T.monthLabel);
   fill('[data-from]', T.from);
+  fill('[data-age]', T.age);
+  $('#pcText').textContent = T.postcard || '';
+  // Rajzolt jelenetek
+  $('#pcArt').innerHTML = ART.polignano().replace('xMidYMid slice', 'xMidYMax meet');
+  $('#heroArt').innerHTML = ART.polignano();
   fill('[data-from-code]', T.route.fromCode);
   fill('[data-from-city]', T.route.fromCity);
   fill('[data-to-code]', T.route.toCode);
@@ -81,13 +86,15 @@
     } else box.innerHTML = `<p>Az út véget ért. Reméljük, gyönyörű volt!</p>`;
   }
 
-  /* ---------- Napok listája ---------- */
-  $('#daylist').innerHTML = T.days.map((d, i) => `
-    <li><button type="button" data-day="${i}">
-      <span class="n">${i + 1}.</span>
-      <span><span class="t">${esc(d.title)}</span><span class="s">${esc(d.summary)}</span></span>
-    </button></li>`).join('');
-  $('#daylist').addEventListener('click', e => {
+  /* ---------- Hat képeslap ---------- */
+  $('#daycards').innerHTML = T.days.map((d, i) => `
+    <button class="card" role="listitem" type="button" data-day="${i}">
+      <span class="card-art">${(ART.days[i] || ART.polignano)()}</span>
+      <span class="card-n">${i + 1}. nap</span>
+      <span class="card-t">${esc(d.title)}</span>
+      <span class="card-s">${esc(d.summary)}</span>
+    </button>`).join('');
+  $('#daycards').addEventListener('click', e => {
     const b = e.target.closest('[data-day]');
     if (b) location.hash = `#program/${+b.dataset.day + 1}`;
   });
@@ -196,7 +203,8 @@
     $$('.daytab').forEach((b, j) => b.setAttribute('aria-selected', String(j === i)));
     const active = $(`.daytab[data-day="${i}"]`);
     if (active) active.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' });
-    $('#dayTitle').textContent = `${i + 1}. nap: ${d.title}`;
+    $('#dayArt').innerHTML = (ART.days[i] || ART.polignano)();
+    $('#dayTitle').textContent = d.title;
     $('#daySummary').textContent = d.summary;
     $('#stops').innerHTML = d.stops.map((s, j) => `
       <li class="stop" data-stop="${j}">
@@ -278,7 +286,11 @@
   /* ---------- Navigáció ---------- */
   function route() {
     const [name = 'home', arg] = location.hash.replace(/^#/, '').split('/');
-    const view = ['home', 'program', 'bookings', 'info'].includes(name) ? name : 'home';
+    let view = ['home', 'program', 'bookings', 'info', 'admin'].includes(name) ? name : 'home';
+    if (view === 'admin') {
+      if (!(window.ADMIN && ADMIN.isOpen())) { if (window.ADMIN) ADMIN.ask(); location.replace('#home'); return; }
+      ADMIN.render();
+    }
     $$('.view').forEach(v => { v.hidden = v.dataset.view !== view; });
     $$('.tab').forEach(t => { if (t.dataset.go === view) t.setAttribute('aria-current', 'page'); else t.removeAttribute('aria-current'); });
     if (view === 'program') {

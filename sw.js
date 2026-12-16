@@ -1,20 +1,44 @@
 /* Offline működés: az app maga előre letöltődik, a térképcsempék és a többi
    tartalom az első megnyitáskor elmentődik. Új verziónál növeld a VERSION-t. */
-const VERSION = 'puglia-v3';
+const VERSION = 'puglia-v4';
 const SHELL = [
-  './', 'index.html', 'manifest.webmanifest',
-  'css/fonts.css', 'css/app.css', 'js/app.js', 'data/trip.js', 'data/land.js',
-  'vendor/leaflet/leaflet.js', 'vendor/leaflet/leaflet.css',
-  'vendor/maplibre/maplibre-gl.js', 'vendor/maplibre/maplibre-gl.css', 'vendor/maplibre/leaflet-maplibre-gl.js',
-  'icons/tile.svg', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png',
-  'fonts/bodoni-moda-latin-400-normal.woff2', 'fonts/bodoni-moda-latin-ext-400-normal.woff2',
-  'fonts/bodoni-moda-latin-500-normal.woff2', 'fonts/bodoni-moda-latin-ext-500-normal.woff2',
-  'fonts/bodoni-moda-latin-700-normal.woff2', 'fonts/bodoni-moda-latin-ext-700-normal.woff2',
-  'fonts/bodoni-moda-latin-400-italic.woff2', 'fonts/bodoni-moda-latin-ext-400-italic.woff2',
-  'fonts/bodoni-moda-latin-500-italic.woff2', 'fonts/bodoni-moda-latin-ext-500-italic.woff2',
-  'fonts/atkinson-hyperlegible-latin-400-normal.woff2', 'fonts/atkinson-hyperlegible-latin-ext-400-normal.woff2',
-  'fonts/atkinson-hyperlegible-latin-700-normal.woff2', 'fonts/atkinson-hyperlegible-latin-ext-700-normal.woff2',
-  'fonts/atkinson-hyperlegible-latin-400-italic.woff2', 'fonts/atkinson-hyperlegible-latin-ext-400-italic.woff2'
+  './',
+  'index.html',
+  'manifest.webmanifest',
+  'css/fonts.css',
+  'css/app.css',
+  'css/admin.css',
+  'js/art.js',
+  'js/admin.js',
+  'js/app.js',
+  'data/trip.js',
+  'data/land.js',
+  'data/admin.enc.js',
+  'vendor/leaflet/leaflet.js',
+  'vendor/leaflet/leaflet.css',
+  'vendor/maplibre/maplibre-gl.js',
+  'vendor/maplibre/maplibre-gl.css',
+  'vendor/maplibre/leaflet-maplibre-gl.js',
+  'vendor/qrcode/qrcode.js',
+  'icons/icon-192.png',
+  'icons/icon-512.png',
+  'icons/apple-touch-icon.png',
+  'fonts/bodoni-moda-latin-400-italic.woff2',
+  'fonts/bodoni-moda-latin-400-normal.woff2',
+  'fonts/bodoni-moda-latin-500-italic.woff2',
+  'fonts/bodoni-moda-latin-500-normal.woff2',
+  'fonts/bodoni-moda-latin-700-normal.woff2',
+  'fonts/bodoni-moda-latin-ext-400-italic.woff2',
+  'fonts/bodoni-moda-latin-ext-400-normal.woff2',
+  'fonts/bodoni-moda-latin-ext-500-italic.woff2',
+  'fonts/bodoni-moda-latin-ext-500-normal.woff2',
+  'fonts/bodoni-moda-latin-ext-700-normal.woff2',
+  'fonts/titillium-web-latin-400-normal.woff2',
+  'fonts/titillium-web-latin-600-normal.woff2',
+  'fonts/titillium-web-latin-700-normal.woff2',
+  'fonts/titillium-web-latin-ext-400-normal.woff2',
+  'fonts/titillium-web-latin-ext-600-normal.woff2',
+  'fonts/titillium-web-latin-ext-700-normal.woff2'
 ];
 const TILES = 'puglia-tiles';
 const MAX_TILES = 3000;

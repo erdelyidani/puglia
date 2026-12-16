@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Puglia 2027</title>
-  <meta name="claude:search" content="Telefonos útikalauz és születésnapi ajándék egy hatnapos pugliai utazáshoz. Kicsomagolós beszállókártya-animációval indul, utána napi program térképpel, foglalások, olasz kifejezések felolvasással és gyakorlati tudnivalók. Mélykék és sárga, maiolica-csempe mintás, Bodoni betűs megjelenés.">
+  <meta name="claude:search" content="Telefonos útikalauz és születésnapi ajándék egy hatnapos pugliai utazáshoz. Olasz képeslapként indul, amit megfordítva kiderül az ajándék, utána rajzolt plakátképek, napi program térképpel, foglalások, olasz kifejezések felolvasással. Rejtett, jelszavas szervezői oldal költségtervvel és járat-összehasonlítással.">
   <meta name="description" content="Apa és Anya pugliai útja – születésnapi ajándék">
-  <meta name="theme-color" content="#0F2F4F">
+  <meta name="theme-color" content="#1458A8">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -18,6 +18,7 @@
   <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
   <link rel="stylesheet" href="vendor/maplibre/maplibre-gl.css">
   <link rel="stylesheet" href="css/app.css">
+  <link rel="stylesheet" href="css/admin.css">
 </head>
 <body>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -25,60 +26,58 @@
       <symbol id="i-plane" viewBox="0 0 24 24"><path d="M21 15.5v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V8.5l-8 5v2l8-2.5V18l-2 1.5V21l3.5-1 3.5 1v-1.5L13 18v-5l8 2.5Z" fill="currentColor"/></symbol>
       <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11 12 4l8 7M6.5 9.5V20h11V9.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
       <symbol id="i-route" viewBox="0 0 24 24"><path d="M6 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4Zm12-10a2 2 0 1 0 0-4 2 2 0 0 0 0 4ZM6 15V9a3 3 0 0 1 3-3h4M18 9v6a3 3 0 0 1-3 3h-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
-      <symbol id="i-ticket" viewBox="0 0 24 24"><path d="M4 7h16v3a2 2 0 0 0 0 4v3H4v-3a2 2 0 0 0 0-4Z M14 7v10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-dasharray="0"/></symbol>
+      <symbol id="i-ticket" viewBox="0 0 24 24"><path d="M4 7h16v3a2 2 0 0 0 0 4v3H4v-3a2 2 0 0 0 0-4Z M14 7v10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
       <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 11v6M12 7.6v.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
       <symbol id="i-sound" viewBox="0 0 24 24"><path d="M4 10v4h3l5 4V6L7 10Z" fill="currentColor"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
       <symbol id="i-moon" viewBox="0 0 24 24"><path d="M19 14.5A7.5 7.5 0 0 1 9.5 5a7.5 7.5 0 1 0 9.5 9.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
       <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
       <symbol id="i-nav" viewBox="0 0 24 24"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11Z" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="10" r="2.3" fill="currentColor"/></symbol>
-      <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+      <symbol id="i-ext" viewBox="0 0 24 24"><path d="M14 5h5v5M19 5l-8 8M17 14v5H5V7h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
     </defs>
   </svg>
 
-  <!-- 1. Kicsomagolás -->
+  <!-- 1. Kicsomagolás: olasz képeslap -->
   <section id="reveal" class="reveal" aria-label="Születésnapi ajándék" hidden>
-    <div class="reveal-tiles" aria-hidden="true"></div>
-    <div class="bloom" aria-hidden="true"></div>
-
-    <div class="card-stage">
-      <div class="card" id="card">
-        <div class="card-face card-front">
-          <p class="front-to"><span data-honoree>Apa</span>, ez neked szól.</p>
-          <p class="front-age" aria-label="60">60</p>
-          <p class="front-wish">Boldog születésnapot!</p>
-          <button class="btn btn-sun" id="openGift" type="button">Kinyitom</button>
+    <div class="reveal-sea" aria-hidden="true"></div>
+    <div class="pc-stage">
+      <div class="pc" id="card">
+        <div class="pc-face pc-front">
+          <div class="pc-art" id="pcArt"></div>
+          <p class="pc-greet"><span>Saluti</span> <span>dalla Puglia</span></p>
+          <p class="pc-to"><span data-honoree>Apa</span>, ez neked jött.</p>
+          <button class="btn btn-lemon" id="openGift" type="button">Megfordítom</button>
         </div>
-
-        <div class="card-face card-back pass" aria-live="polite">
-          <div class="pass-head">
-            <span class="pass-brand">Beszállókártya</span>
-            <span class="pass-class">Első osztály, szeretetből</span>
+        <div class="pc-face pc-back" aria-live="polite">
+          <div class="pc-msg">
+            <p class="pc-hand">Kedves <span data-honoree>Apa</span>!</p>
+            <p class="pc-hand">Boldog <span data-age>60</span>. születésnapot!</p>
+            <p class="pc-text" id="pcText"></p>
+            <p class="pc-sign">Szeretettel:<br><span data-from>a gyerekeitek</span></p>
           </div>
-          <div class="pass-route">
-            <div class="pass-airport">
-              <span class="code" data-from-code>BUD</span>
-              <span class="city" data-from-city>Budapest</span>
+          <div class="pc-side">
+            <div class="stamp" aria-hidden="true">
+              <div class="stamp-in">
+                <span class="stamp-n" data-age>60</span>
+                <span class="stamp-l">Italia</span>
+              </div>
             </div>
-            <svg class="pass-arc" viewBox="0 0 120 40" aria-hidden="true">
-              <path d="M6 34 Q60 -6 114 34" fill="none" stroke="currentColor" stroke-width="1.4" stroke-dasharray="3 5"/>
-              <use href="#i-plane" x="50" y="2" width="20" height="20" transform="rotate(90 60 12)"/>
+            <svg class="postmark" viewBox="0 0 120 120" aria-hidden="true">
+              <circle cx="60" cy="60" r="44" fill="none" stroke="currentColor" stroke-width="2"/>
+              <circle cx="60" cy="60" r="30" fill="none" stroke="currentColor" stroke-width="1.5"/>
+              <path id="pm-arc" d="M22 60 a38 38 0 0 1 76 0" fill="none"/>
+              <text font-size="11" letter-spacing="2" fill="currentColor"><textPath href="#pm-arc" startOffset="50%" text-anchor="middle">BUDAPEST</textPath></text>
+              <text x="60" y="64" font-size="12" text-anchor="middle" fill="currentColor">23.XII.</text>
+              <text x="60" y="78" font-size="10" text-anchor="middle" fill="currentColor">2026</text>
             </svg>
-            <div class="pass-airport to">
-              <span class="code" data-to-code>BRI</span>
-              <span class="city" data-to-city>Bari</span>
+            <div class="pc-addr">
+              <span data-travelers>Apa és Anya</span>
+              <span>Puglia, Italia</span>
+              <span data-month>2027. május</span>
             </div>
           </div>
-          <dl class="pass-grid">
-            <div><dt>Utasok</dt><dd data-travelers>Apa és Anya</dd></div>
-            <div><dt>Mikor</dt><dd data-month>2027. május</dd></div>
-            <div><dt>Úti cél</dt><dd>Puglia, 6 nap</dd></div>
-            <div><dt>Ülőhely</dt><dd>Egymás mellett</dd></div>
-          </dl>
-          <div class="pass-perf" aria-hidden="true"></div>
-          <div class="pass-foot">
-            <p>Szeretettel: <span data-from>a gyerekeitek</span></p>
-            <button class="btn btn-ink" id="enterApp" type="button">Megnézem az utat</button>
-          </div>
+          <button class="btn btn-cobalt pc-go" id="enterApp" type="button">Megnézem az utat</button>
         </div>
       </div>
     </div>
@@ -87,49 +86,52 @@
   <!-- 2. Az alkalmazás -->
   <div id="app" class="app" hidden>
     <header class="topbar">
-      <span class="topbar-title">Puglia</span>
+      <button class="brand" id="brand" type="button" aria-label="Puglia">
+        <span class="brand-sun" aria-hidden="true"></span>Puglia
+      </button>
       <button class="icon-btn" id="themeBtn" type="button" aria-label="Világos vagy sötét megjelenés">
         <svg width="22" height="22"><use href="#i-moon"/></svg>
       </button>
     </header>
 
     <main id="views">
-      <!-- Áttekintés -->
+      <!-- Az út -->
       <section class="view" id="view-home" data-view="home">
         <div class="hero">
-          <div class="hero-tiles" aria-hidden="true"></div>
-          <div class="hero-inner">
+          <div class="hero-art" id="heroArt"></div>
+          <div class="hero-text">
             <h1 class="hero-title">Puglia</h1>
             <p class="hero-sub"><span data-travelers>Apa és Anya</span>, <span data-month>2027. május</span></p>
           </div>
         </div>
 
         <div class="wrap">
-          <div class="countdown" id="countdown"></div>
-
+          <div class="stub" id="countdown"></div>
           <p class="lede" id="intro"></p>
-
           <div class="flight">
             <div><span class="code" data-from-code>BUD</span><span class="muted">Budapest</span></div>
-            <div class="flight-mid"><svg width="22" height="22" aria-hidden="true"><use href="#i-plane"/></svg><span class="muted">kb. 1 óra 45 perc</span></div>
+            <div class="flight-mid" aria-hidden="true"><span class="flight-line"></span><svg width="22" height="22"><use href="#i-plane"/></svg><span class="flight-line"></span></div>
             <div class="to"><span class="code" data-to-code>BRI</span><span class="muted">Bari</span></div>
           </div>
-          <p class="note">Szállás: <span id="base"></span>. Innen minden program vonattal vagy rövid túrával elérhető.</p>
-
-          <h2 class="h2">A hat nap</h2>
-          <ol class="daylist" id="daylist"></ol>
-
-          <button class="btn btn-ghost" id="replay" type="button">Az ajándékot újra megnézem</button>
+          <p class="note center">Közvetlen járat, kb. 1 óra 35–45 perc. Szállás: <span id="base"></span>.</p>
+          <h2 class="h2">Hat nap, hat képeslap</h2>
+        </div>
+        <div class="cards" id="daycards" role="list"></div>
+        <div class="wrap">
+          <button class="btn btn-ghost" id="replay" type="button">A képeslapot újra megnézem</button>
         </div>
       </section>
 
       <!-- Program -->
       <section class="view" id="view-program" data-view="program" hidden>
         <div class="daytabs" id="daytabs" role="tablist" aria-label="Napok"></div>
-        <div class="map" id="map" aria-label="Térkép"></div>
+        <div class="day-art" id="dayArt"></div>
         <div class="wrap">
           <h2 class="day-title" id="dayTitle"></h2>
           <p class="day-summary" id="daySummary"></p>
+        </div>
+        <div class="map" id="map" aria-label="Térkép"></div>
+        <div class="wrap">
           <ol class="stops" id="stops"></ol>
         </div>
       </section>
@@ -147,18 +149,18 @@
       <section class="view" id="view-info" data-view="info" hidden>
         <div class="wrap">
           <h2 class="h1">Hasznos</h2>
-
           <h3 class="h2">Pár mondat olaszul</h3>
           <p class="note" id="speakNote">Koppints a hangszóróra, és a telefon kimondja.</p>
           <ul class="phrases" id="phrases"></ul>
-
           <h3 class="h2">Jó tudni</h3>
           <dl class="tips" id="tips"></dl>
-
           <h3 class="h2">Linkek</h3>
           <ul class="links" id="links"></ul>
         </div>
       </section>
+
+      <!-- Szervezés (rejtett) -->
+      <section class="view admin" id="view-admin" data-view="admin" hidden></section>
     </main>
 
     <nav class="tabbar" aria-label="Fő menü">
@@ -169,11 +171,33 @@
     </nav>
   </div>
 
+  <!-- Belépés a szervezői részbe -->
+  <dialog class="lock" id="lock" aria-labelledby="lockTitle">
+    <form class="lock-in" id="lockForm">
+      <svg class="lock-ico" aria-hidden="true"><use href="#i-lock"/></svg>
+      <h2 class="lock-title" id="lockTitle">Szervezés</h2>
+      <p class="note">Ez a rész csak a szervezőknek szól.</p>
+      <label class="field">
+        <span>Jelszó</span>
+        <input id="lockPass" type="password" autocomplete="current-password" required>
+      </label>
+      <p class="lock-err" id="lockErr" role="alert"></p>
+      <div class="lock-btns">
+        <button class="btn btn-ghost" type="button" id="lockCancel">Mégse</button>
+        <button class="btn btn-cobalt" type="submit" id="lockGo">Belépés</button>
+      </div>
+    </form>
+  </dialog>
+
   <script src="data/trip.js"></script>
   <script src="data/land.js"></script>
+  <script src="data/admin.enc.js"></script>
+  <script src="js/art.js"></script>
   <script src="vendor/leaflet/leaflet.js"></script>
   <script src="vendor/maplibre/maplibre-gl.js"></script>
   <script src="vendor/maplibre/leaflet-maplibre-gl.js"></script>
+  <script src="vendor/qrcode/qrcode.js"></script>
+  <script src="js/admin.js"></script>
   <script src="js/app.js"></script>
 </body>
 </html>
