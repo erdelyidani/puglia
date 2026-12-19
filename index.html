@@ -75,6 +75,16 @@
       </button>
     </div>
 
+    <div class="rv-fly" id="rvFly" aria-hidden="true">
+      <svg class="fly-map" id="flyMap" preserveAspectRatio="xMidYMid slice"></svg>
+      <div class="fly-top">
+        <span class="chip glass fly-route">Budapest <svg aria-hidden="true"><use href="#i-plane"/></svg> Bari</span>
+        <span class="fly-clock" id="flyClock">0:00</span>
+        <span class="fly-sub">repülési idő</span>
+      </div>
+      <p class="fly-skip">Koppints a továbblépéshez</p>
+    </div>
+
     <div class="rv-two" aria-live="polite">
       <div class="rv-cards" aria-hidden="true" id="rvCards"></div>
       <h2 class="rv-title">
@@ -298,6 +308,7 @@
   <script src="data/trip.js"></script>
   <script src="data/photos.js"></script>
   <script src="data/land.js"></script>
+  <script src="data/europe.js"></script>
   <script src="data/admin.enc.js"></script>
   <script src="vendor/leaflet/leaflet.js"></script>
   <script src="vendor/maplibre/maplibre-gl.js"></script>

@@ -1,6 +1,6 @@
 /* Offline működés: az app maga előre letöltődik, a térképcsempék és a többi
    tartalom az első megnyitáskor elmentődik. Új verziónál növeld a VERSION-t. */
-const VERSION = 'puglia-v15';
+const VERSION = 'puglia-v16';
 const SHELL = [
   './',
   'index.html',
@@ -13,6 +13,7 @@ const SHELL = [
   'data/trip.js',
   'data/photos.js',
   'data/land.js',
+  'data/europe.js',
   'data/admin.enc.js',
   'vendor/leaflet/leaflet.js',
   'vendor/leaflet/leaflet.css',

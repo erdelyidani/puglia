@@ -613,3 +613,29 @@ a { color: var(--sea-d); }
 .switch::after { content: ""; position: absolute; left: 4px; top: 4px; width: 26px; height: 26px; border-radius: 50%; background: #fff; box-shadow: 0 2px 6px rgba(0, 0, 0, .25); transition: transform .3s var(--ease); }
 .switch[aria-checked="true"] { background: var(--sea); }
 .switch[aria-checked="true"]::after { transform: translateX(24px); }
+
+/* ---------- Repülés Budapest → Bari a kinyitás után ---------- */
+.rv-fly { position: fixed; inset: 0; z-index: 4; opacity: 0; visibility: hidden; pointer-events: none; background: radial-gradient(120% 90% at 50% 45%, rgba(8, 16, 15, .55), rgba(5, 10, 9, .92)); transition: opacity .55s var(--ease), visibility 0s linear .55s; cursor: pointer; }
+.rv.flying .rv-fly { opacity: 1; visibility: visible; pointer-events: auto; transition: opacity .55s var(--ease); }
+.rv.flying .rv-one { opacity: 0; transform: scale(.92); pointer-events: none; }
+.rv.landing .rv-fly { opacity: 0; visibility: visible; transition: opacity .8s var(--ease); pointer-events: none; }
+.fly-map { position: absolute; inset: 0; width: 100%; height: 100%; }
+.fm-land { fill: rgba(255, 255, 255, .06); stroke: rgba(255, 255, 255, .15); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.fm-hl { fill: rgba(255, 255, 255, .15); stroke: rgba(255, 255, 255, .65); stroke-width: 1.2; vector-effect: non-scaling-stroke; }
+.fm-arc { fill: none; stroke: #fff; stroke-width: 2.4; stroke-dasharray: 2 8; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.fm-city text { font-family: var(--font); font-weight: 760; font-size: 19px; fill: #fff; opacity: 0; transition: opacity .5s; paint-order: stroke; stroke: rgba(0, 0, 0, .35); stroke-width: 3px; }
+.fm-dot { fill: #fff; transform: scale(0); transition: transform .45s var(--ease); }
+.fm-bud .fm-dot { fill: var(--sun); }
+.fm-bri .fm-dot { fill: #2ED3C0; }
+.fm-ring { fill: none; stroke: #fff; stroke-width: 1.5; opacity: 0; transform-box: fill-box; transform-origin: center; }
+.fm-city.on .fm-dot { transform: scale(1); }
+.fm-city.on text { opacity: 1; }
+.fm-city.on .fm-ring { animation: ring 1.6s var(--ease) infinite; }
+@keyframes ring { from { opacity: .9; transform: scale(1); } to { opacity: 0; transform: scale(4); } }
+#flyPlane { color: #fff; transition: opacity .3s; }
+.fly-top { position: absolute; left: 0; right: 0; top: calc(26px + var(--safe-t)); display: flex; flex-direction: column; align-items: center; gap: 6px; color: #fff; text-align: center; }
+.fly-route { color: #fff; font-size: 15px; }
+.fly-route svg { width: 16px; height: 16px; transform: rotate(90deg); }
+.fly-clock { font-weight: 820; font-size: 54px; letter-spacing: -.02em; line-height: 1; font-variant-numeric: tabular-nums; margin-top: 6px; }
+.fly-sub { font-size: 13px; opacity: .75; }
+.fly-skip { position: absolute; left: 0; right: 0; bottom: calc(24px + var(--safe-b)); margin: 0; text-align: center; color: rgba(255, 255, 255, .55); font-size: 13px; }

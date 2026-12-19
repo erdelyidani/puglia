@@ -67,7 +67,8 @@
   setImg($('#rvImg'), 'hero');
   $('#rvCards').innerHTML = ['materaNight', 'alberobello', 'lecce'].map(k => `<div class="rv-card">${img(k, '200px')}</div>`).join('');
   function showReveal() {
-    reveal.classList.remove('opened');
+    reveal.classList.remove('opened', 'flying', 'landing');
+    $$('.fm-city', reveal).forEach(c => c.classList.remove('on'));
     reveal.scrollTop = 0;
     reveal.hidden = false;
     app.hidden = true;
@@ -77,10 +78,83 @@
     const go = () => { reveal.hidden = true; app.hidden = false; route(true); };
     vt(go);
   }
-  $('#openGift').addEventListener('click', () => {
+  /* Repülés Budapestről Bariba a kinyitás után, utána jön a beszállókártya */
+  const E = window.EUROPE;
+  let flying = false, flySkip = null;
+  function buildFly() {
+    const svg = $('#flyMap');
+    if (!E || svg.dataset.built) return !!E;
+    const [bx, by] = E.bud, [rx, ry] = E.bri;
+    const mx = (bx + rx) / 2, my = (by + ry) / 2, dx = rx - bx, dy = ry - by, len = Math.hypot(dx, dy);
+    const cx = mx + (-dy / len) * -95, cy = my + (dx / len) * -95;     // ív kelet felé, az Adria fölött
+    svg.setAttribute('viewBox', E.vb);
+    svg.innerHTML = `
+      <defs>
+        <mask id="arcMask"><path id="arcReveal" d="M${bx} ${by}Q${cx} ${cy} ${rx} ${ry}" fill="none" stroke="#fff" stroke-width="8"/></mask>
+        <filter id="planeSh" x="-50%" y="-50%" width="200%" height="200%"><feDropShadow dx="0" dy="3" stdDeviation="3" flood-opacity=".5"/></filter>
+      </defs>
+      <g id="flyCam">
+        <path class="fm-land" d="${E.others}"/>
+        <path class="fm-hl" d="${E.it}"/>
+        <path class="fm-hl" d="${E.hu}"/>
+        <path class="fm-arc" id="flyArc" d="M${bx} ${by}Q${cx} ${cy} ${rx} ${ry}" mask="url(#arcMask)"/>
+        <g class="fm-city fm-bud" transform="translate(${bx} ${by})"><circle class="fm-ring" r="7"/><circle class="fm-dot" r="6"/><text x="14" y="5">Budapest</text></g>
+        <g class="fm-city fm-bri" transform="translate(${rx} ${ry})"><circle class="fm-ring" r="7"/><circle class="fm-dot" r="6"/><text x="-14" y="5" text-anchor="end">Bari</text></g>
+        <g id="flyPlane" filter="url(#planeSh)"><use href="#i-plane" x="-16" y="-16" width="32" height="32"/></g>
+      </g>`;
+    svg.dataset.built = '1';
+    return true;
+  }
+  function openGift() {
     reveal.classList.add('opened');
+    reveal.classList.remove('flying');
+    flying = false;
     if (navigator.vibrate) navigator.vibrate([16, 60, 16]);
-  });
+  }
+  function startFlight() {
+    if (flying) return;
+    if (reduce || !buildFly()) { openGift(); return; }
+    flying = true;
+    const arc = $('#flyArc'), rev = $('#arcReveal'), plane = $('#flyPlane'), cam = $('#flyCam'), clock = $('#flyClock');
+    const L = arc.getTotalLength();
+    rev.style.strokeDasharray = `${L} ${L}`;
+    rev.style.strokeDashoffset = L;
+    const [rx, ry] = E.bri, [bx, by] = E.bud;
+    const mx = (bx + rx) / 2, my = (by + ry) / 2;
+    const T0 = performance.now(), FLY_A = 900, FLY_B = 3400, ZOOM_A = 3900, END = 4700;
+    const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+    let opened = false, landed = false;
+    reveal.classList.add('flying');
+    $('.fm-bud', reveal).classList.add('on');
+    function frame(now) {
+      if (!flying) return;
+      const t = now - T0;
+      const f = Math.min(1, Math.max(0, (t - FLY_A) / (FLY_B - FLY_A)));
+      const e = ease(f);
+      const p = arc.getPointAtLength(e * L), q = arc.getPointAtLength(Math.min(L, e * L + 1));
+      const ang = Math.atan2(q.y - p.y, q.x - p.x) * 180 / Math.PI + 90;
+      const sc = 1 + Math.sin(f * Math.PI) * .35;    // felszálláskor nő, leszálláskor visszakisebbedik
+      plane.setAttribute('transform', `translate(${p.x.toFixed(1)} ${p.y.toFixed(1)}) rotate(${ang.toFixed(1)}) scale(${sc.toFixed(3)})`);
+      plane.style.opacity = (t < FLY_A - 200 || landed) ? 0 : 1;
+      rev.style.strokeDashoffset = (L * (1 - e)).toFixed(1);
+      const mins = Math.round(e * 100);
+      clock.textContent = `${Math.floor(mins / 60)}:${String(mins % 60).padStart(2, '0')}`;
+      // kamera: lassú közelítés a két város fölött, a végén rázoom Barira
+      const z = Math.min(1, Math.max(0, (t - ZOOM_A) / (END - ZOOM_A)));
+      const ez = z * z * (3 - 2 * z);
+      const camX = mx + (rx - mx) * ez, camY = my + (ry - my) * ez;
+      const s = 1 + f * .12 + ez * 3.2;
+      cam.setAttribute('transform', `translate(${mx} ${my}) scale(${s.toFixed(3)}) translate(${(-camX).toFixed(1)} ${(-camY).toFixed(1)})`);
+      if (f >= 1 && !landed) { landed = true; $('.fm-bri', reveal).classList.add('on'); if (navigator.vibrate) navigator.vibrate(12); }
+      if (t > ZOOM_A + 350 && !opened) { opened = true; openGift(); flying = true; reveal.classList.add('landing'); }
+      if (t >= END) { flying = false; reveal.classList.remove('landing'); return; }
+      requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+    flySkip = () => { if (!opened) { flying = false; reveal.classList.remove('landing'); openGift(); } };
+  }
+  $('#rvFly').addEventListener('click', () => flySkip && flySkip());
+  $('#openGift').addEventListener('click', startFlight);
   $('#enterApp').addEventListener('click', enterApp);
   $('#replay').addEventListener('click', showReveal);
 
