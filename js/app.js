@@ -68,6 +68,7 @@
   $('#rvCards').innerHTML = ['materaNight', 'alberobello', 'lecce'].map(k => `<div class="rv-card">${img(k, '200px')}</div>`).join('');
   function showReveal() {
     reveal.classList.remove('opened', 'flying', 'landing');
+    if (typeof giftSlide !== 'undefined') { giftSlide.reset(); enterSlide.reset(); }
     $$('.fm-city', reveal).forEach(c => c.classList.remove('on'));
     reveal.scrollTop = 0;
     reveal.hidden = false;
@@ -154,8 +155,58 @@
     flySkip = () => { if (!opened) { flying = false; reveal.classList.remove('landing'); openGift(); } };
   }
   $('#rvFly').addEventListener('click', () => flySkip && flySkip());
-  $('#openGift').addEventListener('click', startFlight);
-  $('#enterApp').addEventListener('click', enterApp);
+  /* Elhúzós gombok (mint a telefon feloldása): a gombot jobbra kell húzni; billentyűvel Enter/szóköz */
+  function slider(el, onDone) {
+    const knob = $('.slide-knob', el), fill = $('.slide-fill', el), text = $('.slide-text', el);
+    let startX = 0, x = 0, max = 0, dragging = false, moved = false, done = false;
+    const pad = () => parseFloat(getComputedStyle(el).paddingLeft) || 6;
+    const paint = (anim) => {
+      el.classList.toggle('anim', !!anim);
+      const p = max ? x / max : 0;
+      knob.style.transform = `translateX(${x}px)`;
+      fill.style.width = `${knob.offsetWidth + x + pad() * 2}px`;
+      text.style.opacity = Math.max(0, 1 - p * 1.6).toFixed(2);
+      el.style.setProperty('--p', p.toFixed(3));
+    };
+    const measure = () => { max = el.clientWidth - knob.offsetWidth - pad() * 2; };
+    function finish() {
+      if (done) return;
+      done = true; measure(); x = max; paint(true);
+      el.classList.add('done');
+      if (navigator.vibrate) navigator.vibrate(18);
+      setTimeout(onDone, 260);
+    }
+    el.addEventListener('pointerdown', e => {
+      if (done) return;
+      measure();
+      const kr = knob.getBoundingClientRect();
+      if (e.clientX > kr.right + 40) { nudge(); return; }      // a gomb jobb oldalára koppintva csak jelez
+      dragging = true; moved = false; startX = e.clientX - x;
+      el.setPointerCapture(e.pointerId);
+      el.classList.add('drag');
+    });
+    el.addEventListener('pointermove', e => {
+      if (!dragging) return;
+      x = Math.max(0, Math.min(max, e.clientX - startX));
+      if (x > 4) moved = true;
+      paint(false);
+    });
+    const end = () => {
+      if (!dragging) return;
+      dragging = false; el.classList.remove('drag');
+      if (max && x / max > .8) finish();
+      else { if (!moved) nudge(); x = 0; paint(true); }
+    };
+    el.addEventListener('pointerup', end);
+    el.addEventListener('pointercancel', end);
+    el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); finish(); } });
+    function nudge() { el.classList.remove('nudge'); void el.offsetWidth; el.classList.add('nudge'); }
+    el.reset = () => { done = false; x = 0; el.classList.remove('done', 'drag'); paint(true); };
+    addEventListener('resize', () => { if (!done) { measure(); paint(false); } });
+    return el;
+  }
+  const giftSlide = slider($('#openGift'), startFlight);
+  const enterSlide = slider($('#enterApp'), enterApp);
   $('#replay').addEventListener('click', showReveal);
 
   /* ---------- Kezdőlap ---------- */
