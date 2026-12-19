@@ -606,6 +606,63 @@
   });
   window.addEventListener('hashchange', () => { if (!app.hidden) route(); });
 
+  /* ---------- Térhatás (parallax) ---------- */
+  const TILT_KEY = 'puglia.tilt';
+  let tiltOn = !reduce && store.get(TILT_KEY) !== 'off';
+  let tx = 0, ty = 0, cx = 0, cy = 0, tiltRaf = 0, base = null, gotSensor = false;
+  const clamp = v => Math.max(-1, Math.min(1, v));
+  function tiltLoop() {
+    cx += (tx - cx) * .12; cy += (ty - cy) * .12;              // simítás
+    root.style.setProperty('--px', cx.toFixed(3));
+    root.style.setProperty('--py', cy.toFixed(3));
+    tiltRaf = (Math.abs(tx - cx) > .002 || Math.abs(ty - cy) > .002) ? requestAnimationFrame(tiltLoop) : 0;
+  }
+  const kick = () => { if (!tiltRaf) tiltRaf = requestAnimationFrame(tiltLoop); };
+  function onOrient(e) {
+    if (!tiltOn || e.beta == null || e.gamma == null) return;
+    gotSensor = true;
+    root.classList.add('tilt');
+    let b = e.beta, g = e.gamma;
+    const ang = (screen.orientation && screen.orientation.angle) || window.orientation || 0;
+    if (ang === 90) [b, g] = [-g, b]; else if (ang === -90 || ang === 270) [b, g] = [g, -b];
+    if (!base) base = { b, g };
+    base.b += (b - base.b) * .004; base.g += (g - base.g) * .004;  // lassan visszaáll a tartás szerinti alaphelyzetre
+    tx = clamp((g - base.g) / 18); ty = clamp((b - base.b) / 18);
+    kick();
+  }
+  function onMouse(e) {
+    if (!tiltOn || gotSensor || e.pointerType !== 'mouse') return;
+    root.classList.add('tilt');
+    tx = clamp((e.clientX / innerWidth - .5) * 2) * .6;
+    ty = clamp((e.clientY / innerHeight - .5) * 2) * .6;
+    kick();
+  }
+  let sensorAsked = false;
+  function askSensor() {
+    if (sensorAsked || !tiltOn) return;
+    sensorAsked = true;
+    const D = window.DeviceOrientationEvent;
+    if (D && typeof D.requestPermission === 'function') {          // iPhone: engedélyt kér egy érintésre
+      D.requestPermission().catch(() => {});
+    }
+  }
+  // A figyelő mindig fut; iPhone-on csak az engedély után kezd jelezni (az első érintésre kérjük)
+  if (window.DeviceOrientationEvent) addEventListener('deviceorientation', onOrient);
+  addEventListener('pointerup', askSensor, { passive: true });
+  if (matchMedia('(hover: hover) and (pointer: fine)').matches) addEventListener('pointermove', onMouse, { passive: true });
+  const sw = $('#tiltSw');
+  const setSw = () => sw.setAttribute('aria-checked', String(tiltOn));
+  if (reduce) { sw.disabled = true; sw.closest('.setting').querySelector('p').textContent = 'A telefon csökkentett mozgás beállítása miatt kikapcsolva.'; }
+  setSw();
+  sw.addEventListener('click', () => {
+    tiltOn = !tiltOn;
+    store.set(TILT_KEY, tiltOn ? 'on' : 'off');
+    setSw();
+    if (!tiltOn) { tx = ty = 0; kick(); setTimeout(() => { if (!tiltOn) root.classList.remove('tilt'); }, 600); }
+    else { sensorAsked = false; askSensor(); }
+  });
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) base = null; });
+
   /* ---------- Indulás ---------- */
   const splash = $('#splash');
   if (root.classList.contains('standalone')) {
