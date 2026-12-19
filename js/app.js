@@ -180,7 +180,7 @@
       if (done) return;
       measure();
       const kr = knob.getBoundingClientRect();
-      if (e.clientX > kr.right + 40) { nudge(); return; }      // a gomb jobb oldalára koppintva csak jelez
+      if (e.clientX < kr.left - 8 || e.clientX > kr.right + 8) { nudge(); return; }   // csak a fekete gombot lehet megfogni
       dragging = true; moved = false; startX = e.clientX - x;
       el.setPointerCapture(e.pointerId);
       el.classList.add('drag');
@@ -194,7 +194,7 @@
     const end = () => {
       if (!dragging) return;
       dragging = false; el.classList.remove('drag');
-      if (max && x / max > .8) finish();
+      if (moved && max && x / max > .85) finish();
       else { if (!moved) nudge(); x = 0; paint(true); }
     };
     el.addEventListener('pointerup', end);
