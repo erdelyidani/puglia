@@ -180,7 +180,9 @@
       if (done) return;
       measure();
       const kr = knob.getBoundingClientRect();
-      if (e.clientX < kr.left - 8 || e.clientX > kr.right + 8) { nudge(); return; }   // csak a fekete gombot lehet megfogni
+      const tol = e.pointerType === 'mouse' ? 8 : 28;                                   // ujjal nagyobb a tűrés
+      if (e.clientX < kr.left - tol || e.clientX > kr.right + tol) { nudge(); return; }   // csak a fekete gombot lehet megfogni
+      e.preventDefault();
       dragging = true; moved = false; startX = e.clientX - x;
       el.setPointerCapture(e.pointerId);
       el.classList.add('drag');
@@ -799,6 +801,16 @@
   else { app.hidden = false; route(true); }
 
   if ('serviceWorker' in navigator && location.protocol === 'https:') {
-    navigator.serviceWorker.register('sw.js').catch(() => {});
+    navigator.serviceWorker.register('sw.js').then(reg => {
+      // ha az app a háttérből jön elő (telefonon sokáig nyitva marad), megnézi, van-e frissítés
+      document.addEventListener('visibilitychange', () => { if (!document.hidden) reg.update().catch(() => {}); });
+    }).catch(() => {});
+    let hadCtrl = !!navigator.serviceWorker.controller, pendingReload = false;
+    const safeReload = () => { if (!reveal.hidden && reveal.classList.contains('opened') === false && reveal.classList.contains('flying') === false) location.reload(); else if (reveal.hidden) location.reload(); else pendingReload = true; };
+    navigator.serviceWorker.addEventListener('controllerchange', () => {
+      if (!hadCtrl) { hadCtrl = true; return; }            // első telepítéskor nem kell újratölteni
+      safeReload();
+    });
+    document.addEventListener('visibilitychange', () => { if (document.hidden && pendingReload) location.reload(); });
   }
 })();

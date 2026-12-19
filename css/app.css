@@ -642,10 +642,10 @@ a { color: var(--sea-d); }
 .slide {
   --p: 0;
   position: relative; overflow: hidden; min-height: 64px; min-width: 290px; padding: 0 6px; gap: 10px;
-  font-size: 18px; touch-action: pan-y; -webkit-user-select: none; user-select: none; cursor: default;
+  font-size: 18px; touch-action: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; cursor: default;
 }
 .slide:active { transform: none; }
-.slide .slide-knob { position: relative; z-index: 2; width: 52px; height: 52px; cursor: grab; box-shadow: 0 6px 14px -4px rgba(0, 0, 0, .4); }
+.slide .slide-knob { touch-action: none; -webkit-touch-callout: none; position: relative; z-index: 2; width: 52px; height: 52px; cursor: grab; box-shadow: 0 6px 14px -4px rgba(0, 0, 0, .4); }
 .slide.drag .slide-knob { cursor: grabbing; }
 .slide .slide-knob svg { width: 22px; height: 22px; }
 .slide-text { position: relative; z-index: 1; flex: 1; text-align: center; margin-right: 26px; white-space: nowrap; pointer-events: none; }
