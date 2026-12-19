@@ -88,7 +88,30 @@
   const blob = $('.blob');
   blob.insertAdjacentHTML('afterbegin', '<span class="notch-b" aria-hidden="true"></span>');
   const heroImg = $('#heroImg');
-  setImg(heroImg, 'hero', '(min-width: 1024px) 56vw, 100vw');
+  // Napszakhoz igazodó kép és olasz köszönés
+  const SLOTS = [
+    { from: 5, to: 11, photo: 'polignano', hi: 'Buongiorno!' },     // reggel: Lama Monachile nappal
+    { from: 11, to: 17, photo: 'alberobello', hi: 'Buon pomeriggio!' }, // délután: trullók
+    { from: 17, to: 21, photo: 'hero', hi: 'Buonasera!' },          // naplemente, kék óra Polignanóban
+    { from: 21, to: 29, photo: 'materaNight', hi: 'Buonanotte!' }   // éjjel: a kivilágított Matera
+  ];
+  const slotNow = () => { const h = new Date().getHours(); const x = h < 5 ? h + 24 : h; return SLOTS.find(s => x >= s.from && x < s.to) || SLOTS[2]; };
+  let slot = slotNow();
+  setImg(heroImg, slot.photo, '(min-width: 1024px) 56vw, 100vw');
+  $('#greet').textContent = slot.hi + ' ';
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) return;
+    const n = slotNow();
+    if (n === slot) return;
+    slot = n;
+    $('#greet').textContent = slot.hi + ' ';
+    heroImg.classList.add('swap');
+    setTimeout(() => {
+      setImg(heroImg, slot.photo, '(min-width: 1024px) 56vw, 100vw');
+      const done = () => heroImg.classList.remove('swap');
+      if (heroImg.complete) done(); else heroImg.addEventListener('load', done, { once: true });
+    }, 450);
+  });
   heroImg.setAttribute('fetchpriority', 'high');
   const heroIn = () => requestAnimationFrame(() => blob.classList.add('in'));
   if (heroImg.complete) heroIn(); else { heroImg.addEventListener('load', heroIn, { once: true }); heroImg.addEventListener('error', heroIn, { once: true }); }
@@ -584,6 +607,10 @@
   window.addEventListener('hashchange', () => { if (!app.hidden) route(); });
 
   /* ---------- Indulás ---------- */
+  const splash = $('#splash');
+  if (root.classList.contains('standalone')) {
+    setTimeout(() => { splash.classList.add('out'); setTimeout(() => splash.remove(), 700); }, reduce ? 200 : 1100);
+  } else splash.remove();
   applyTheme();
   const forceGift = /[?&]ajandek\b/.test(location.search);
   if (forceGift || !store.get('puglia.opened')) showReveal();
