@@ -19,6 +19,12 @@ Archivo (változtatható szélességű) címek és szöveg, Bodoni Moda dőlt a 
 Telefonon lebegő alsó menü, tableten felirattal, asztali gépen felső menü keretben. Minden érintéssel is megy: kártyák húzással lapozhatók,
 a térkép csípéssel nagyít (egérgörgővel Ctrl/Cmd mellett). Világos és sötét mód, a mozgás kikapcsolt animáció-beállításnál visszafogott.
 
+## Offline és időjárás
+
+- **Offline az útra** (Hasznos fül): letölti az összes fotót és a térképet az útvonalról (régió z5–11, minden megálló körül z12–14), így térerő nélkül is minden működik. A már letöltött fájlokat nem tölti le újra.
+- **Időjárás:** ha a `data/trip.js`-ben be van állítva a `departure` dátum, az utolsó két hétben és az út alatt az Open-Meteo előrejelzése jelenik meg minden napnál (napfülek, a nap fotója, kezdőlap). Addig a májusi átlag látszik. Helyszínek: a napok `wx` mezője.
+- **Kifejezések:** témák szerint (Alapok, Étterem, Bor és sör, Úton, Vásárlás, Ha baj van), felolvasással és magyaros kiejtéssel (`ph`).
+
 ## Szervezői oldal
 
 - **Belépés:** 5 gyors koppintás (vagy hosszú nyomás) a bal felső „Puglia” feliratra; számítógépen az `admin` szó begépelése vagy Ctrl/Cmd+Shift+A.

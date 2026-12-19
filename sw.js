@@ -1,6 +1,6 @@
 /* Offline működés: az app maga előre letöltődik, a térképcsempék és a többi
    tartalom az első megnyitáskor elmentődik. Új verziónál növeld a VERSION-t. */
-const VERSION = 'puglia-v12';
+const VERSION = 'puglia-v13';
 const SHELL = [
   './',
   'index.html',
@@ -37,7 +37,7 @@ const SHELL = [
   'fonts/bodoni-moda-latin-ext-700-normal.woff2'
 ];
 const TILES = 'puglia-tiles';
-const MAX_TILES = 3000;
+const MAX_TILES = 8000;
 const PHOTOS = 'puglia-photos';
 
 self.addEventListener('install', e => {

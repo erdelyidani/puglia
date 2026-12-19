@@ -31,6 +31,11 @@
       <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M12 11v6M12 7.6v.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
       <symbol id="i-sound" viewBox="0 0 24 24"><path d="M4 10v4h3l5 4V6L7 10Z" fill="currentColor"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
       <symbol id="i-moon" viewBox="0 0 24 24"><path d="M19 14.5A7.5 7.5 0 0 1 9.5 5a7.5 7.5 0 1 0 9.5 9.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+      <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7.5 18.5h9.5a4 4 0 0 0 .4-8 5.5 5.5 0 0 0-10.6 1.6A3.3 3.3 0 0 0 7.5 18.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+      <symbol id="i-partly" viewBox="0 0 24 24"><path d="M9 4v1.6M3.8 9.2H5.4M5.3 5.5l1.1 1.1M12.7 5.5l-1.1 1.1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M6.6 11.2a3 3 0 0 1 5.2-2.7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M9.5 19.5h8a3.4 3.4 0 0 0 .3-6.8 4.6 4.6 0 0 0-8.9 1.4 2.7 2.7 0 0 0 .6 5.4Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+      <symbol id="i-rain" viewBox="0 0 24 24"><path d="M7.5 15h9.5a4 4 0 0 0 .4-8 5.5 5.5 0 0 0-10.6 1.6A3.3 3.3 0 0 0 7.5 15Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 18l-1 2.5M13 18l-1 2.5M17 18l-1 2.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+      <symbol id="i-storm" viewBox="0 0 24 24"><path d="M7.5 15h9.5a4 4 0 0 0 .4-8 5.5 5.5 0 0 0-10.6 1.6A3.3 3.3 0 0 0 7.5 15Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="m12.5 15-2 3.5h3l-2 3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19.5h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
       <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
       <symbol id="i-nav" viewBox="0 0 24 24"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11Z" fill="none" stroke="currentColor" stroke-width="1.9"/><circle cx="12" cy="10" r="2.3" fill="currentColor"/></symbol>
       <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
@@ -182,7 +187,7 @@
           <div class="prog-hero" id="progHero">
             <img id="progImg" alt="" crossorigin="anonymous">
             <div class="prog-hero-text">
-              <span class="chip glass" id="progDay"></span>
+              <div class="prog-chips"><span class="chip glass" id="progDay"></span><span class="chip glass wx-chip" id="progWx" hidden></span></div>
               <h2 id="dayTitle"></h2>
               <p id="daySummary"></p>
             </div>
@@ -205,10 +210,20 @@
       <section class="view" id="view-info" data-view="info" hidden>
         <div class="page">
           <h2 class="display sm">Hasznos</h2>
+          <section class="card pad offline" id="offline">
+            <div class="offline-ico"><svg aria-hidden="true"><use href="#i-download"/></svg></div>
+            <div class="offline-body">
+              <h3 class="h3">Offline az útra</h3>
+              <p class="muted small" id="offText">Egy gombnyomással letölt minden fotót és a térképet a teljes útvonalról, így térerő nélkül is minden működik. Wifin érdemes, kb. 40–60 MB.</p>
+              <div class="off-bar" id="offBar" hidden><i></i></div>
+            </div>
+            <button class="pill pill-dark pill-icon" type="button" id="offGo"><span class="pill-dot"><svg aria-hidden="true"><use href="#i-download"/></svg></span><span id="offLabel">Letöltés</span></button>
+          </section>
           <div class="info-grid">
             <section class="card pad">
               <h3 class="h3">Pár mondat olaszul</h3>
-              <p class="muted small" id="speakNote">Koppints a lejátszásra, és a telefon kimondja.</p>
+              <p class="muted small" id="speakNote">Koppints a lejátszásra, és a telefon kimondja. Alatta a kiejtés magyarosan.</p>
+              <div class="phrase-cats" id="phraseCats" role="tablist" aria-label="Témák"></div>
               <ul class="phrases" id="phrases"></ul>
             </section>
             <section class="card pad">

@@ -34,6 +34,7 @@ window.TRIP = {
 
   days: [
     {
+      wx: { name: "Bari", lat: 41.1253, lng: 16.8667 },
       title: "Megérkezés Bariba", photo: "bari",
       summary: "Délelőtt landolás, délután séta az óvárosban, este egy cseh sör, aztán vonattal a szállásra.",
       stops: [
@@ -50,6 +51,7 @@ window.TRIP = {
       ]
     },
     {
+      wx: { name: "Polignano a Mare", lat: 40.9956, lng: 17.2186 },
       title: "Polignano és a főzőkurzus", photo: "polignano",
       summary: "Délelőtt a sziklára épült óváros, délután orecchiette-készítés vacsorával.",
       stops: [
@@ -62,6 +64,7 @@ window.TRIP = {
       ]
     },
     {
+      wx: { name: "Matera", lat: 40.6664, lng: 16.6043 },
       title: "Alberobello és Matera", photo: "alberobello",
       summary: "A trullók városa borkóstolóval, aztán a sziklába vájt barlangváros. A legtöbb gyaloglás ma lesz.",
       stops: [
@@ -76,6 +79,7 @@ window.TRIP = {
       ]
     },
     {
+      wx: { name: "Monopoli", lat: 40.9506, lng: 17.2984 },
       title: "Monopoli és Ostuni", photo: "monopoli",
       summary: "Kikötő, lemezbolt és borkóstoló, délután a fehér város, este pugliai sör.",
       stops: [
@@ -92,6 +96,7 @@ window.TRIP = {
       ]
     },
     {
+      wx: { name: "Lecce", lat: 40.3515, lng: 18.175 },
       title: "Lecce és a születésnapi vacsora", photo: "lecce",
       summary: "A „déli Firenze” barokk utcái, este ünnepi vacsora.",
       stops: [
@@ -106,6 +111,7 @@ window.TRIP = {
       ]
     },
     {
+      wx: { name: "Bari", lat: 41.1253, lng: 16.8667 },
       title: "Hazaút", photo: "bariSea",
       summary: "Vonattal vissza Bariba, aztán repülő haza.",
       stops: [
@@ -149,21 +155,54 @@ window.TRIP = {
       detail: "Egynapos szervezett túra vagy busz és vonat.", where: "" }
   ],
 
+  // Kifejezések témák szerint; ph = kiejtés magyarosan (a hangsúlyos magánhangzó ékezettel)
   phrases: [
-    { hu: "Jó napot!", it: "Buongiorno!" },
-    { hu: "Jó estét!", it: "Buonasera!" },
-    { hu: "Köszönöm szépen.", it: "Grazie mille." },
-    { hu: "Elnézést!", it: "Mi scusi!" },
-    { hu: "A számlát kérem.", it: "Il conto, per favore." },
-    { hu: "Mennyibe kerül?", it: "Quanto costa?" },
-    { hu: "Két kávét kérek.", it: "Due caffè, per favore." },
-    { hu: "Egy pohár vörösbort kérek.", it: "Un bicchiere di vino rosso, per favore." },
-    { hu: "Szénsavmentes / szénsavas víz", it: "Acqua naturale / frizzante" },
-    { hu: "Hol van a vasútállomás?", it: "Dov'è la stazione?" },
-    { hu: "Beszél angolul?", it: "Parla inglese?" },
-    { hu: "Nagyon finom volt!", it: "Era buonissimo!" },
-    { hu: "Segítség!", it: "Aiuto!" }
+    { cat: "Alapok", hu: "Jó napot!", it: "Buongiorno!", ph: "bondzsórno" },
+    { cat: "Alapok", hu: "Jó estét!", it: "Buonasera!", ph: "bu-onaszéra" },
+    { cat: "Alapok", hu: "Szia! / Viszontlátásra!", it: "Ciao! / Arrivederci!", ph: "csáo / arrivedércsi" },
+    { cat: "Alapok", hu: "Kérem.", it: "Per favore.", ph: "per favóre" },
+    { cat: "Alapok", hu: "Köszönöm szépen.", it: "Grazie mille.", ph: "gráccie mílle" },
+    { cat: "Alapok", hu: "Szívesen.", it: "Prego.", ph: "prégo" },
+    { cat: "Alapok", hu: "Elnézést!", it: "Mi scusi!", ph: "mi szkúzi" },
+    { cat: "Alapok", hu: "Igen / Nem", it: "Sì / No", ph: "szí / nó" },
+    { cat: "Alapok", hu: "Nem értem.", it: "Non capisco.", ph: "non kapíszko" },
+    { cat: "Alapok", hu: "Beszél angolul?", it: "Parla inglese?", ph: "párla ingléze" },
+    { cat: "Étterem", hu: "Asztalt foglaltunk két főre.", it: "Abbiamo prenotato un tavolo per due.", ph: "abbjámo prenotáto un távolo per dúe" },
+    { cat: "Étterem", hu: "Egy asztalt kérünk két főre.", it: "Un tavolo per due, per favore.", ph: "un távolo per dúe, per favóre" },
+    { cat: "Étterem", hu: "Kérhetjük az étlapot?", it: "Possiamo avere il menù?", ph: "posszjámo avére il menú" },
+    { cat: "Étterem", hu: "Mit ajánl?", it: "Cosa ci consiglia?", ph: "kóza csi konszílja" },
+    { cat: "Étterem", hu: "Két kávét kérek.", it: "Due caffè, per favore.", ph: "dúe kaffé, per favóre" },
+    { cat: "Étterem", hu: "Szénsavmentes / szénsavas víz", it: "Acqua naturale / frizzante", ph: "ákva naturále / friddzánte" },
+    { cat: "Étterem", hu: "Nagyon finom volt!", it: "Era buonissimo!", ph: "éra bu-oníszszimo" },
+    { cat: "Étterem", hu: "A számlát kérem.", it: "Il conto, per favore.", ph: "il kónto, per favóre" },
+    { cat: "Étterem", hu: "Fizethetek kártyával?", it: "Posso pagare con la carta?", ph: "pósszo pagáre kon la kárta" },
+    { cat: "Bor és sör", hu: "Egy pohár vörösbort kérek.", it: "Un calice di vino rosso, per favore.", ph: "un kálicse di víno rósszo" },
+    { cat: "Bor és sör", hu: "Egy pohár Primitivót kérek.", it: "Un calice di Primitivo, per favore.", ph: "un kálicse di primitívo" },
+    { cat: "Bor és sör", hu: "Megkóstolhatom?", it: "Posso assaggiarlo?", ph: "pósszo asszaddzsárlo" },
+    { cat: "Bor és sör", hu: "Egy üveg helyi bort kérünk.", it: "Una bottiglia di vino locale, per favore.", ph: "úna bottílja di víno lokále" },
+    { cat: "Bor és sör", hu: "Ez nagyon jó bor!", it: "Questo vino è ottimo!", ph: "kvészto víno é óttimo" },
+    { cat: "Bor és sör", hu: "Egy csapolt sört kérek.", it: "Una birra alla spina, per favore.", ph: "úna bírra álla szpína" },
+    { cat: "Bor és sör", hu: "Egy nagy / kis sört kérek.", it: "Una birra grande / piccola.", ph: "úna bírra gránde / píkkola" },
+    { cat: "Bor és sör", hu: "Van pilsnerük?", it: "Avete una pils?", ph: "avéte úna pilsz" },
+    { cat: "Bor és sör", hu: "Egészségedre!", it: "Salute! / Cin cin!", ph: "szalúte / csin csin" },
+    { cat: "Úton", hu: "Hol van a vasútállomás?", it: "Dov'è la stazione?", ph: "dové la sztaccióne" },
+    { cat: "Úton", hu: "Két jegyet kérek Monopoliba.", it: "Due biglietti per Monopoli, per favore.", ph: "dúe biljétti per monópoli" },
+    { cat: "Úton", hu: "Melyik vágányról indul?", it: "Da quale binario parte?", ph: "da kvále binárjo párte" },
+    { cat: "Úton", hu: "Ez a vonat Bariba megy?", it: "Questo treno va a Bari?", ph: "kvészto tréno vá a bári" },
+    { cat: "Úton", hu: "Messze van?", it: "È lontano?", ph: "é lontáno" },
+    { cat: "Úton", hu: "Hívna egy taxit?", it: "Può chiamare un taxi?", ph: "pu-ó kjamáre un táxi" },
+    { cat: "Úton", hu: "Hol a mosdó?", it: "Dov'è il bagno?", ph: "dové il bánnyo" },
+    { cat: "Vásárlás", hu: "Mennyibe kerül?", it: "Quanto costa?", ph: "kvánto kószta" },
+    { cat: "Vásárlás", hu: "Csak nézelődöm.", it: "Sto solo guardando.", ph: "sztó szólo gvardándo" },
+    { cat: "Vásárlás", hu: "Van bakelitlemezük?", it: "Avete dischi in vinile?", ph: "avéte díszki in viníle" },
+    { cat: "Vásárlás", hu: "Ezt megveszem.", it: "Lo prendo.", ph: "lo préndo" },
+    { cat: "Ha baj van", hu: "Segítség!", it: "Aiuto!", ph: "ajúto" },
+    { cat: "Ha baj van", hu: "Orvosra van szükségem.", it: "Ho bisogno di un medico.", ph: "o bizónyo di un médiko" },
+    { cat: "Ha baj van", hu: "Hol a legközelebbi gyógyszertár?", it: "Dov'è la farmacia più vicina?", ph: "dové la farmacsía pjú vicsína" },
+    { cat: "Ha baj van", hu: "Rosszul érzem magam.", it: "Mi sento male.", ph: "mi szénto mále" },
+    { cat: "Ha baj van", hu: "Elvesztettem a táskámat.", it: "Ho perso la borsa.", ph: "o pérszo la bórsza" }
   ],
+
 
   tips: [
     { title: "Segélyhívó", text: "112 – Olaszországban is ez az általános segélyhívó szám." },

@@ -534,3 +534,29 @@ a { color: var(--sea-d); }
 .field input, .ad-notes, .ad-person input, .ad-act input { border-radius: 14px !important; background: var(--card) !important; border-color: var(--line) !important; }
 .lock-title { font-family: var(--font) !important; font-style: normal !important; font-weight: 820 !important; text-transform: uppercase; letter-spacing: -.02em; }
 .ad-top { padding-top: 10px; }
+
+/* ---------- Időjárás címke a napoknál ---------- */
+.prog-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.wx-chip svg { width: 18px; height: 18px; }
+.wx-chip small { font-size: 12px; font-weight: 600; opacity: .85; margin-left: 2px; }
+.dtab-t { font-size: 13px; font-weight: 600; opacity: .7; margin-left: -2px; }
+
+/* ---------- Offline kártya ---------- */
+.offline { display: grid; grid-template-columns: 52px 1fr; gap: 14px 16px; align-items: center; margin-top: 18px; }
+.offline .h3 { margin: 0 0 4px; }
+.offline p { margin: 0; }
+.offline .pill { grid-column: 1 / -1; justify-self: start; }
+.offline-ico { width: 52px; height: 52px; border-radius: 18px; display: grid; place-items: center; background: var(--surface); color: var(--sea-d); transition: background .4s, color .4s; }
+.offline-ico svg { width: 24px; height: 24px; }
+.offline.done .offline-ico { background: color-mix(in srgb, var(--olive) 18%, transparent); color: var(--olive); }
+.off-bar { height: 8px; margin-top: 12px; border-radius: 99px; background: var(--line); overflow: hidden; }
+.off-bar i { display: block; height: 100%; width: 0; border-radius: 99px; background: var(--sea); transition: width .3s var(--ease); }
+.offline .pill:disabled { opacity: .7; cursor: progress; }
+@media (min-width: 700px) { .offline { grid-template-columns: 52px 1fr auto; } .offline .pill { grid-column: auto; } }
+
+/* ---------- Kifejezések témák szerint ---------- */
+.phrase-cats { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; margin: 12px -4px 4px; padding: 2px 4px 6px; }
+.phrase-cats::-webkit-scrollbar { display: none; }
+.pcat { flex: none; height: 40px; padding: 0 16px; border: 0; border-radius: 999px; cursor: pointer; background: var(--surface); color: var(--ink); font-weight: 650; font-size: 14px; transition: background .25s, color .25s; }
+.pcat[aria-selected="true"] { background: var(--dark); color: var(--on-dark); }
+.phrase .ph { display: block; font-size: 14px; color: var(--sea-d); font-weight: 600; margin: 2px 0 1px; }

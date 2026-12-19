@@ -255,7 +255,7 @@
 
   const tabs = $('#daytabs');
   tabs.innerHTML = T.days.map((d, i) =>
-    `<button class="dtab" role="tab" type="button" data-day="${i}" aria-selected="false">${img(d.photo, '44px', { alt: '' })}${i + 1}. nap</button>`).join('');
+    `<button class="dtab" role="tab" type="button" data-day="${i}" aria-selected="false">${img(d.photo, '44px', { alt: '' })}${i + 1}. nap<span class="dtab-t" hidden></span></button>`).join('');
   tabs.addEventListener('click', e => { const b = e.target.closest('[data-day]'); if (b) location.hash = `#program/${+b.dataset.day + 1}`; });
 
   function selectStop(i, fly = true) {
@@ -275,6 +275,7 @@
     setImg(pi, d.photo, '(min-width: 1024px) 50vw, 100vw');
     pi.style.animation = 'none'; void pi.offsetWidth; pi.style.animation = '';
     $('#progDay').textContent = `${i + 1}. nap`;
+    showDayWx(i);
     $('#dayTitle').textContent = d.title;
     $('#daySummary').textContent = d.summary;
     $('#stops').innerHTML = d.stops.map((s, j) => `
@@ -330,11 +331,24 @@
   /* ---------- Hasznos ---------- */
   const canSpeak = 'speechSynthesis' in window;
   if (!canSpeak) $('#speakNote').textContent = 'Ezen az eszközön a felolvasás nem érhető el.';
-  $('#phrases').innerHTML = T.phrases.map((p, i) => `
+  const cats = [...new Set(T.phrases.map(p => p.cat || 'Alapok'))];
+  let curCat = cats[0];
+  function renderPhrases() {
+    $('#phraseCats').innerHTML = cats.map(c =>
+      `<button class="pcat" role="tab" type="button" data-cat="${esc(c)}" aria-selected="${c === curCat}">${esc(c)}</button>`).join('');
+    $('#phrases').innerHTML = T.phrases.map((p, i) => ({ p, i })).filter(x => (x.p.cat || 'Alapok') === curCat).map(({ p, i }) => `
     <li class="phrase">
-      <div><span class="it" lang="it">${esc(p.it)}</span><span class="hu">${esc(p.hu)}</span></div>
+      <div><span class="it" lang="it">${esc(p.it)}</span>${p.ph ? `<span class="ph">${esc(p.ph)}</span>` : ''}<span class="hu">${esc(p.hu)}</span></div>
       ${canSpeak ? `<button class="say" type="button" data-say="${i}" aria-label="Felolvasás: ${esc(p.it)}"><svg aria-hidden="true"><use href="#i-sound"/></svg></button>` : ''}
     </li>`).join('');
+  }
+  renderPhrases();
+  $('#phraseCats').addEventListener('click', e => {
+    const b = e.target.closest('[data-cat]');
+    if (!b || b.dataset.cat === curCat) return;
+    curCat = b.dataset.cat;
+    renderPhrases();
+  });
   let itVoice = null;
   const pickVoice = () => { itVoice = speechSynthesis.getVoices().find(v => /^it(-|_|$)/i.test(v.lang)) || null; };
   if (canSpeak) { pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; }
@@ -352,6 +366,186 @@
   });
   $('#tips').innerHTML = T.tips.map(t => `<div><dt>${esc(t.title)}</dt><dd>${esc(t.text)}</dd></div>`).join('');
   $('#links').innerHTML = T.links.map(l => `<li><a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.title)}<svg aria-hidden="true"><use href="#i-ext"/></svg></a></li>`).join('');
+
+
+  /* ---------- Időjárás: előrejelzés az út napjaira (Open-Meteo, kulcs nélkül) ---------- */
+  const WX_KEY = 'puglia.wx.v1';
+  const WMO = c => c === 0 ? ['Napos', 'i-sun'] : c === 1 ? ['Többnyire napos', 'i-sun'] : c === 2 ? ['Részben felhős', 'i-partly']
+    : c === 3 ? ['Borult', 'i-cloud'] : c <= 48 ? ['Ködös', 'i-cloud'] : c <= 57 ? ['Szitálás', 'i-rain'] : c <= 67 ? ['Eső', 'i-rain']
+    : c <= 77 ? ['Havazás', 'i-cloud'] : c <= 82 ? ['Zápor', 'i-rain'] : ['Zivatar', 'i-storm'];
+  const ymd = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  function dayDate(i) {
+    if (!T.departure) return null;
+    const d = new Date(T.departure + 'T12:00:00');
+    d.setDate(d.getDate() + i);
+    return d;
+  }
+  let FC = null;
+  try { const c = JSON.parse(store.get(WX_KEY) || 'null'); if (c && c.dep === T.departure) FC = c; } catch { /* nincs mentett */ }
+
+  function showDayWx(i) {
+    const el = $('#progWx');
+    const f = FC && FC.days && FC.days[i];
+    if (f) {
+      const [label, ico] = WMO(f.code);
+      el.innerHTML = `<svg aria-hidden="true"><use href="#${ico}"/></svg>${f.max}° / ${f.min}°${f.rain >= 20 ? `<small>eső ${f.rain}%</small>` : ''}`;
+      el.title = `${label}, ${T.days[i].wx.name}`;
+      el.setAttribute('aria-label', `Előrejelzés, ${T.days[i].wx.name}: ${label}, ${f.max} és ${f.min} fok`);
+    } else {
+      el.innerHTML = `<svg aria-hidden="true"><use href="#i-thermo"/></svg>átlag ${W.high}° / ${W.low}°`;
+      el.title = 'Az előrejelzés kb. két héttel indulás előtt jelenik meg';
+      el.setAttribute('aria-label', `Átlagos idő: ${W.high} és ${W.low} fok`);
+    }
+    el.hidden = false;
+  }
+  function applyForecast() {
+    if (!FC || !FC.days) return;
+    $$('.dtab').forEach((b, i) => {
+      const f = FC.days[i], t = $('.dtab-t', b);
+      if (f && t) { t.textContent = `${f.max}°`; t.hidden = false; }
+    });
+    const f0 = FC.days.find(Boolean);
+    if (f0) {
+      const k = FC.days.indexOf(f0);
+      $('#dialHigh').textContent = `${f0.max}°`;
+      $('#dialLow').textContent = `éjjel ${f0.min}°`;
+      const wh = $('.weather header');
+      if (wh) { $('h3', wh).textContent = 'Előrejelzés'; const m = $('.muted', wh); if (m) m.textContent = `${k + 1}. nap, ${T.days[k].wx.name}`; }
+      $('#wxNote').textContent = `${WMO(f0.code)[0]}${f0.rain >= 20 ? `, eső esélye ${f0.rain}%` : ''}.`;
+      $('#heroTemp').textContent = `${f0.max} °C`;
+      $('#dialVal').style.strokeDasharray = `${(Math.min(f0.max, 40) / 40) * C} ${C}`;
+    }
+    if (!$('#view-program').hidden) showDayWx(currentDay);
+  }
+  async function loadForecast() {
+    if (!T.departure || !navigator.onLine) return;
+    const first = dayDate(0), last = dayDate(T.days.length - 1);
+    const today = new Date(); today.setHours(12, 0, 0, 0);
+    const ahead = (last - today) / 864e5;
+    if (ahead > 15 || ahead < 0) return;                     // csak az utolsó két hétben és az út alatt
+    if (FC && Date.now() - FC.at < 3 * 3600e3) return;       // 3 órán belül nem kérdezi újra
+    const from = first < today ? today : first;
+    const url = 'https://api.open-meteo.com/v1/forecast?latitude=' + T.days.map(d => d.wx.lat).join(',')
+      + '&longitude=' + T.days.map(d => d.wx.lng).join(',')
+      + '&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max'
+      + '&timezone=Europe%2FRome&start_date=' + ymd(from) + '&end_date=' + ymd(last);
+    try {
+      const j = await fetch(url).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
+      const arr = Array.isArray(j) ? j : [j];
+      const days = T.days.map((d, i) => {
+        const D = arr[i] && arr[i].daily;
+        const k = D ? D.time.indexOf(ymd(dayDate(i))) : -1;
+        return k < 0 ? null : {
+          max: Math.round(D.temperature_2m_max[k]), min: Math.round(D.temperature_2m_min[k]),
+          rain: D.precipitation_probability_max[k] ?? 0, code: D.weather_code[k]
+        };
+      });
+      FC = { dep: T.departure, at: Date.now(), days };
+      store.set(WX_KEY, JSON.stringify(FC));
+      applyForecast();
+    } catch { /* offline vagy hiba: marad a mentett / átlag */ }
+  }
+  applyForecast();
+  loadForecast();
+  window.addEventListener('online', loadForecast);
+
+  /* ---------- Offline: fotók és térkép előre letöltése ---------- */
+  const OFF_KEY = 'puglia.offline.v1';
+  const lon2x = (lon, z) => Math.floor((lon + 180) / 360 * 2 ** z);
+  const lat2y = (lat, z) => { const r = lat * Math.PI / 180; return Math.floor((1 - Math.log(Math.tan(r) + 1 / Math.cos(r)) / Math.PI) / 2 * 2 ** z); };
+  const getJSON = async u => { const r = await fetch(u); if (!r.ok) throw new Error(r.status); return r.json(); };
+  async function mapUrls() {
+    const urls = new Set();
+    const stops = T.days.flatMap(d => d.stops);
+    const la = stops.map(s => s.lat), ln = stops.map(s => s.lng);
+    const bb = { w: Math.min(...ln) - .3, e: Math.max(...ln) + .3, s: Math.min(...la) - .2, n: Math.max(...la) + .2 };
+    for (const style of Object.values(STYLE)) {
+      urls.add(style);
+      const st = await getJSON(style);
+      const sprites = Array.isArray(st.sprite) ? st.sprite.map(s => s.url) : st.sprite ? [st.sprite] : [];
+      sprites.forEach(b => ['.json', '.png', '@2x.json', '@2x.png'].forEach(x => urls.add(b + x)));
+      if (st.glyphs) {
+        const stacks = new Set();
+        st.layers.forEach(l => { const f = l.layout && l.layout['text-font']; if (Array.isArray(f) && f.every(x => typeof x === 'string')) stacks.add(f.join(',')); });
+        stacks.forEach(fs => ['0-255', '256-511', '8192-8447'].forEach(r => urls.add(st.glyphs.replace('{fontstack}', fs).replace('{range}', r))));
+      }
+      for (const src of Object.values(st.sources || {})) {
+        if (src.type !== 'vector') continue;
+        let tj = src;
+        if (src.url) { urls.add(src.url); tj = await getJSON(src.url); }
+        const tpl = (tj.tiles || [])[0];
+        if (!tpl) continue;
+        const maxz = Math.min(tj.maxzoom ?? 14, 14);
+        const add = (z, x, y) => urls.add(tpl.replace('{z}', z).replace('{x}', x).replace('{y}', y));
+        for (let z = 5; z <= Math.min(11, maxz); z++)
+          for (let x = lon2x(bb.w, z); x <= lon2x(bb.e, z); x++)
+            for (let y = lat2y(bb.n, z); y <= lat2y(bb.s, z); y++) add(z, x, y);
+        for (let z = 12; z <= maxz; z++)
+          stops.forEach(s => { const cx = lon2x(s.lng, z), cy = lat2y(s.lat, z); for (let dx = -1; dx <= 1; dx++) for (let dy = -1; dy <= 1; dy++) add(z, cx + dx, cy + dy); });
+      }
+    }
+    return [...urls];
+  }
+  const fmtMB = b => (b / 1048576).toLocaleString('hu-HU', { maximumFractionDigits: 0 }) + ' MB';
+  function offStatus() {
+    let st = null;
+    try { st = JSON.parse(store.get(OFF_KEY) || 'null'); } catch { /* nincs */ }
+    if (!st) return;
+    const d = new Date(st.at).toLocaleDateString('hu-HU', { month: 'long', day: 'numeric' });
+    $('#offText').textContent = st.fail
+      ? `${d}: ${st.fail} fájl nem jött le (térerő?). Wifin próbáld újra, a már letöltötteket nem tölti le még egyszer.`
+      : `Letöltve: ${d}, ${st.n} fájl, kb. ${fmtMB(st.bytes)}. Térerő nélkül is megy minden. Ha a kezdőképernyőre teszed az appot, a telefon biztosan megtartja.`;
+    $('#offLabel').textContent = st.fail ? 'Újrapróbálom' : 'Frissítés';
+    $('#offline').classList.toggle('done', !st.fail);
+  }
+  offStatus();
+  let offRunning = false;
+  $('#offGo').addEventListener('click', async () => {
+    if (offRunning) return;
+    if (!('caches' in window)) { $('#offText').textContent = 'Ez a böngésző nem tud offline tárolni.'; return; }
+    offRunning = true;
+    const btn = $('#offGo'), bar = $('#offBar'), fill = $('i', bar);
+    btn.disabled = true; bar.hidden = false; fill.style.width = '2%';
+    $('#offLabel').textContent = 'Előkészítés…';
+    try { navigator.storage && navigator.storage.persist && navigator.storage.persist(); } catch { /* nem baj */ }
+    const list = [];
+    new Set(Object.values(PH).flatMap(p => [p.s, p.m, p.l])).forEach(u => list.push([u, 'puglia-photos']));
+    let mapOk = true;
+    try { (await mapUrls()).forEach(u => list.push([u, 'puglia-tiles'])); } catch { mapOk = false; }
+    const N = list.length;
+    let done = 0, fail = 0, bytes = 0;
+    const [cPh, cTi] = await Promise.all([caches.open('puglia-photos'), caches.open('puglia-tiles')]);
+    const q = list.slice();
+    const tick = () => {
+      fill.style.width = `${Math.max(2, Math.round(done / N * 100))}%`;
+      $('#offLabel').textContent = `${Math.round(done / N * 100)}%`;
+    };
+    async function worker() {
+      while (q.length) {
+        const [u, cn] = q.shift();
+        const cache = cn === 'puglia-photos' ? cPh : cTi;
+        try {
+          let r = await cache.match(u);
+          if (!r) {
+            r = await fetch(u, { mode: 'cors', credentials: 'omit' });
+            if (!r.ok) throw new Error(r.status);
+            await cache.put(u, r.clone());
+          }
+          const b = await r.blob();
+          bytes += b.size;
+        } catch { fail++; }
+        done++;
+        tick();
+      }
+    }
+    await Promise.all(Array.from({ length: 6 }, worker));
+    if (!mapOk) fail++;
+    store.set(OFF_KEY, JSON.stringify({ at: Date.now(), n: N, fail, bytes }));
+    btn.disabled = false; offRunning = false;
+    setTimeout(() => { bar.hidden = true; }, 600);
+    offStatus();
+    if (navigator.vibrate) navigator.vibrate(20);
+  });
 
   /* ---------- Navigáció ---------- */
   const VIEWS = ['home', 'program', 'bookings', 'info', 'admin'];
