@@ -74,3 +74,7 @@ Ezek a 2. körben PIN-kód mögé kerülnek (Supabase).
 - Térkép: Leaflet 1.9.4 + MapLibre GL 4.7.1 (`vendor/`), alaptérkép: OpenFreeMap (positron / dark), © OpenMapTiles, © OpenStreetMap – ugyanaz, mint a Garage-ban, API-kulcs nélkül.
 - Tartalék térkép: Natural Earth 1:10m partvonal (közkincs), `data/land.js`. Ha az utcatérkép nem tölt be
   (nincs net, vagy a claude.ai-os előnézet), ez látszik városnevekkel, regionális nézetben.
+
+## Lemezvadász
+
+A `records` lista (data/trip.js) bakelitboltokat tart: név, város, mely napokon esik útba (`days`), koordináta, cím, rövid leírás, nyitvatartás, telefon. A Program oldalon az adott nap alatt megjelenik a „Lemezvadászat” kártya, a térképen forgó lemez jelöli a boltot, a „Lemezboltok” gombbal pedig az összes bolt egyszerre látszik.

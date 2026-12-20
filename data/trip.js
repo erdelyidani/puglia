@@ -124,6 +124,22 @@ window.TRIP = {
   ],
 
   // Helyek a kezdőlapon (kerek fotók)
+  // Lemezvadász: bakelitboltok az útvonal mentén (days = mely napokon esik útba)
+  records: [
+    { name: "New Records", city: "Bari", days: [1, 6], lat: 41.12185, lng: 16.87360,
+      addr: "Via Nicola de Giosa 59", tel: "+39 080 512 9091",
+      text: "Független lemezbolt 1982 óta, új és használt bakelittel. Rock és metal is bőven van, nem csak slágerek. Az óvárostól kb. 10 perc séta.",
+      hours: "Általában H–Szo 9–13 és 16:30–20:30" },
+    { name: "Disco Shop Detommaso", city: "Monopoli", days: [4], lat: 40.95334, lng: 17.29930,
+      addr: "Via Muzio Sforza 7/A",
+      text: "Bakelit- és hifibolt 1986 óta, pár percre a régi kikötőtől. A 4. nap programjában is benne van.",
+      hours: "Délben gyakran zárva (kb. 13–17)" },
+    { name: "Disconutshot", city: "Lecce", days: [5], lat: 40.34715, lng: 18.16519,
+      addr: "Via Don Bosco 26F", tel: "+39 328 928 2992",
+      text: "Kis gyűjtői lemezbolt a lecce-i vasútállomás közelében, használt ritkaságokkal. Ha vonattal jöttök, útba esik.",
+      hours: "Délelőtt 10:30-tól; érdemes előtte telefonálni" }
+  ],
+
   places: [
     { name: "Polignano", photo: "hero", day: 2, text: "Sziklára épült fehér óváros, alatta a Lama Monachile kis öble. A „Volare” énekesének szülővárosa." },
     { name: "Bari", photo: "bari", day: 1, text: "Az érkezés városa: Szent Miklós-bazilika, az óváros sikátorai és az orecchiettét gyúró asszonyok." },

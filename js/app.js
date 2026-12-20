@@ -337,7 +337,7 @@
   $('#sheetGo').addEventListener('click', () => { closeSheet(); location.hash = `#program/${sheetDay}`; });
 
   /* ---------- Program és térkép ---------- */
-  let map = null, tiles = null, markers = [], line = null, currentDay = 0, tilesOk = false, towns = null;
+  let map = null, tiles = null, markers = [], recMarkers = [], recAll = false, line = null, currentDay = 0, tilesOk = false, towns = null;
   const STYLE = {
     light: 'https://tiles.openfreemap.org/styles/positron',
     dark: 'https://tiles.openfreemap.org/styles/dark'
@@ -443,6 +443,7 @@
         </div>
       </li>`).join('');
 
+    renderRecs(i);
     ensureMap();
     if (!map) return;
     markers.forEach(m => map.removeLayer(m));
@@ -451,9 +452,61 @@
       icon: L.divIcon({ className: '', html: `<div class="ppin-wrap"><div class="ppin">${img(s.photo || d.photo, '60px', { alt: '' })}</div><span class="ppin-n">${j + 1}</span></div>`, iconSize: [54, 54], iconAnchor: [27, 27] }),
       title: s.name, keyboard: false
     }).on('click', () => selectStop(j, false)).addTo(map));
+    drawRecs();
     line = L.polyline(d.stops.map(s => [s.lat, s.lng]), { color: theme === 'dark' ? '#2ED3C0' : '#0E8B7E', weight: 3, dashArray: '2 9', lineCap: 'round' }).addTo(map);
     requestAnimationFrame(() => { map.invalidateSize(); fitDay(); });
   }
+  /* ---------- Lemezvadász ---------- */
+  const RECS = T.records || [];
+  const recsOfDay = i => RECS.filter(r => (r.days || []).includes(i + 1));
+  const onStop = (r, i) => T.days[i].stops.some(s => Math.abs(s.lat - r.lat) < 3e-4 && Math.abs(s.lng - r.lng) < 3e-4);
+  const vinyl = (cls = '') => `<span class="vinyl ${cls}" aria-hidden="true"></span>`;
+  function renderRecs(i) {
+    const box = $('#recs'), list = recsOfDay(i);
+    box.hidden = !list.length;
+    if (!list.length) { box.innerHTML = ''; return; }
+    box.innerHTML = `
+      <header class="recs-head">${vinyl('spin')}<div><h3>Lemezvadászat</h3><p class="muted small">${list.length > 1 ? 'Lemezboltok' : 'Lemezbolt'} útba esik ma</p></div></header>
+      ${list.map(r => `
+        <article class="rec" data-rec="${RECS.indexOf(r)}">
+          <div class="rec-top"><p class="rec-name">${esc(r.name)}</p><span class="rec-city">${esc(r.city)}</span></div>
+          <p class="stop-text">${esc(r.text)}</p>
+          <p class="rec-meta">${esc(r.addr || '')}${r.hours ? `<br>${esc(r.hours)}` : ''}</p>
+          <div class="stop-acts">
+            <a class="mini dark" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${r.lat},${r.lng}"><svg aria-hidden="true"><use href="#i-nav"/></svg>Útvonal ide</a>
+            <button class="mini" type="button" data-recshow><svg aria-hidden="true"><use href="#i-route"/></svg>Térképen</button>
+            ${r.tel ? `<a class="mini" href="tel:${r.tel.replace(/\s/g, '')}">Hívás</a>` : ''}
+          </div>
+        </article>`).join('')}`;
+  }
+  function recIcon(r) {
+    return L.divIcon({ className: '', html: `<div class="rpin-v">${vinyl("spin")}<b>${esc(r.name)}</b></div>`, iconSize: [40, 40], iconAnchor: [20, 20] });
+  }
+  function drawRecs() {
+    if (!map) return;
+    recMarkers.forEach(m => map.removeLayer(m));
+    const i = currentDay;
+    const list = recAll ? RECS : recsOfDay(i);
+    recMarkers = list.filter(r => recAll || !onStop(r, i)).map(r => L.marker([r.lat, r.lng], { icon: recIcon(r), title: r.name, keyboard: false, zIndexOffset: 500 })
+      .on('click', () => { const el = $(`.rec[data-rec="${RECS.indexOf(r)}"]`); if (el) el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' }); })
+      .addTo(map));
+  }
+  $('#recAll').addEventListener('click', e => {
+    recAll = !recAll;
+    e.currentTarget.setAttribute('aria-pressed', String(recAll));
+    ensureMap(); drawRecs();
+    if (!map) return;
+    if (recAll) map.fitBounds(L.latLngBounds(RECS.map(r => [r.lat, r.lng])), { padding: [50, 50], maxZoom: 12 });
+    else fitDay();
+  });
+  $('#recs').addEventListener('click', e => {
+    const b = e.target.closest('[data-recshow]'); if (!b) return;
+    const r = RECS[+b.closest('[data-rec]').dataset.rec];
+    if (!map) return;
+    map.flyTo([r.lat, r.lng], tilesOk ? 16 : 11, { duration: .8 });
+    if (window.innerWidth < 1024) $('.prog-map').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
+  });
+
   $('#stops').addEventListener('click', e => {
     if (e.target.closest('a')) return;
     const b = e.target.closest('[data-show], .stop-ph');

@@ -1,6 +1,6 @@
 /* Offline működés: az app maga előre letöltődik, a térképcsempék és a többi
    tartalom az első megnyitáskor elmentődik. Új verziónál növeld a VERSION-t. */
-const VERSION = 'puglia-v21';
+const VERSION = 'puglia-v22';
 const SHELL = [
   './',
   'index.html',
