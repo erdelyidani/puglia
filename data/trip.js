@@ -25,12 +25,12 @@ window.TRIP = {
   // A képeslap hátoldalán lévő szöveg
   postcard:
     "Tavasszal Anyával Pugliába utaztok: hat nap tenger, fehér városok, trullók, " +
-    "Matera barlangvárosa és egy délután a konyhában, orecchiettét gyúrni.",
+    "Matera barlangvárosa, borkóstolók és esti séták a tenger fölött.",
 
   intro:
     "Hat nap a csizma sarkán: fehérre meszelt városok, sziklára épült óváros, " +
-    "trullók és Matera barlangvárosa. Közben egy délután a konyhában is, " +
-    "ahol helyi asszonyok megmutatják, hogyan készül az orecchiette.",
+    "trullók és Matera barlangvárosa. Közben borkóstolók, egy cseh sör Bariban " +
+    "és esténként aperitivo a piazzán, ahogy az olaszok szokták.",
 
   days: [
     {
@@ -52,15 +52,15 @@ window.TRIP = {
     },
     {
       wx: { name: "Polignano a Mare", lat: 40.9956, lng: 17.2186 },
-      title: "Polignano és a főzőkurzus", photo: "polignano",
-      summary: "Délelőtt a sziklára épült óváros, délután orecchiette-készítés vacsorával.",
+      title: "Polignano a Mare", photo: "polignano",
+      summary: "Délelőtt az öböl és a sziklára épült óváros, este aperitivo a tenger fölött.",
       stops: [
         { time: "Délelőtt", name: "Lama Monachile-öböl", photo: "polignano", lat: 40.99639, lng: 17.21813,
           text: "A két szikla közé zárt kis öböl, a város képeslapra illő látképe. A hídról a legszebb." },
         { time: "Délelőtt", name: "Domenico Modugno szobra", photo: "modugno", lat: 40.99726, lng: 17.21712,
           text: "A „Volare” énekese Polignanóban született. A szobra a tengerre néz, széttárt karokkal." },
-        { time: "Délután", name: "Orecchiette-főzőkurzus", photo: "orecchiette2", lat: 40.9952, lng: 17.2185,
-          text: "Kb. két óra tésztagyúrás helyi szakácsokkal, utána közös vacsora borral. Anyának szól, de közös program." }
+        { time: "Este", name: "Séta az óvárosban és aperitivo", photo: "hero", lat: 40.9953, lng: 17.2191,
+          text: "Fehér sikátorok, kilátóteraszok a sziklák fölött, aztán egy Spritz vagy egy pohár bor naplementekor. Vacsora valamelyik óvárosi trattoriában." }
       ]
     },
     {
@@ -134,7 +134,7 @@ window.TRIP = {
     { name: "Lecce", photo: "lecce", day: 5, text: "A „déli Firenze”: mézszínű barokk homlokzatok és a pasticciotto." },
     { name: "Borok", photo: "wine", day: 3, text: "Primitivo és Negroamaro: kóstoló Alberobellóban egy bormúzeumban és Monopoli mellett egy régi tanyán." },
     { name: "Sörök", photo: "beer", day: 1, text: "Csapolt Pilsner Urquell Bari óvárosában, és pugliai kézműves pilsner meg füstölt sör a Birranovában." },
-    { name: "Orecchiette", photo: "orecchiette2", day: 2, text: "A „kis fül” tészta, amit a főzőkurzuson együtt gyúrtok." }
+    { name: "Orecchiette", photo: "orecchiette2", day: 1, text: "A „kis fül” tészta: Bari óvárosában az asszonyok az utcán gyúrják, és minden étlapon ott van, legjobb cime di rapával." }
   ],
 
   // Májusi időjárás (Polignano a Mare, havi átlag)
@@ -147,8 +147,6 @@ window.TRIP = {
       where: "A jegyek a légitársaság appjában lesznek." },
     { kind: "Szállás", title: "5 éjszaka Monopoliban vagy Polignanóban", done: false,
       detail: "Vasútállomáshoz közel, reggelivel.", where: "" },
-    { kind: "Program", title: "Orecchiette-főzőkurzus", done: false,
-      detail: "Polignano óvárosában, kb. 2 óra, vacsorával és borral.", where: "" },
     { kind: "Program", title: "Borkóstolók: Albea (Alberobello) és Masseria Spina (Monopoli)", done: false,
       detail: "Mindkettő kb. 1,5–2 óra, 3 bor helyi falatokkal.", where: "" },
     { kind: "Program", title: "Alberobello és Matera", done: false,
