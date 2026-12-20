@@ -154,7 +154,9 @@ window.TRIP = {
   ],
 
   // Májusi időjárás (Polignano a Mare, havi átlag)
-  weather: { high: 21, low: 15, note: "Többnyire napos, kellemes, a kora nyári hőség előtt." },
+  // Úti zene: a retró mód TAPE gombja ezt nyitja meg. Cseréljétek a saját listátokra (Spotify vagy YouTube link).
+  playlist: "https://www.youtube.com/results?search_query=canzoni+italiane+anni+60+70",
+  weather: { high: 21, low: 15, rain: 16, note: "Többnyire napos, kellemes, a kora nyári hőség előtt." },
 
   // Foglalások. done: true, ha már megvan.
   bookings: [

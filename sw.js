@@ -1,15 +1,17 @@
 /* Offline működés: az app maga előre letöltődik, a térképcsempék és a többi
    tartalom az első megnyitáskor elmentődik. Új verziónál növeld a VERSION-t. */
-const VERSION = 'puglia-v22';
+const VERSION = 'puglia-v23';
 const SHELL = [
   './',
   'index.html',
   'manifest.webmanifest',
   'css/fonts.css',
   'css/app.css',
+  'css/retro.css',
   'css/admin.css',
   'js/admin.js',
   'js/app.js',
+  'js/retro.js',
   'data/trip.js',
   'data/photos.js',
   'data/land.js',
@@ -24,6 +26,8 @@ const SHELL = [
   'icons/icon-192.png',
   'icons/icon-512.png',
   'icons/apple-touch-icon.png',
+  'fonts/DSEG7Classic-Bold.woff2',
+  'fonts/DSEG14Classic-Bold.woff2',
   'fonts/archivo-latin-ext-wdth-normal.woff2',
   'fonts/archivo-latin-wdth-normal.woff2',
   'fonts/bodoni-moda-latin-400-italic.woff2',

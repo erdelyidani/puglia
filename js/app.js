@@ -429,8 +429,9 @@
     showDayWx(i);
     $('#dayTitle').textContent = d.title;
     $('#daySummary').textContent = d.summary;
+    const half = Math.ceil(d.stops.length / 2);
     $('#stops').innerHTML = d.stops.map((s, j) => `
-      <li class="stop" data-stop="${j}">
+      <li class="stop" data-stop="${j}" data-code="${j < half ? 'A' + (j + 1) : 'B' + (j - half + 1)}" data-side="${j === 0 ? 'A' : j === half ? 'B' : ''}">
         <button class="stop-ph" type="button" aria-label="Mutasd a térképen: ${esc(s.name)}">${img(s.photo || d.photo, '100px', { alt: '' })}<b>${j + 1}</b></button>
         <div>
           <div class="stop-time">${esc(s.time || '')}</div>
@@ -455,6 +456,7 @@
     drawRecs();
     line = L.polyline(d.stops.map(s => [s.lat, s.lng]), { color: theme === 'dark' ? '#2ED3C0' : '#0E8B7E', weight: 3, dashArray: '2 9', lineCap: 'round' }).addTo(map);
     requestAnimationFrame(() => { map.invalidateSize(); fitDay(); });
+    document.dispatchEvent(new CustomEvent('puglia:day', { detail: i }));
   }
   /* ---------- Lemezvadász ---------- */
   const RECS = T.records || [];
@@ -777,6 +779,7 @@
       }
       if (view !== lastView) window.scrollTo(0, 0);
       lastView = view;
+      document.dispatchEvent(new CustomEvent('puglia:view', { detail: view }));
     };
     if (!first && view !== lastView) vt(apply); else apply();
   }
@@ -912,4 +915,6 @@
     });
     document.addEventListener('visibilitychange', () => { if (document.hidden && pendingReload) location.reload(); });
   }
+  /* ---------- A retró módnak (js/retro.js) ---------- */
+  window.PUGLIA = { img, openSheet, store, W, getFC: () => FC, offDone: () => !!store.get(OFF_KEY), currentDay: () => currentDay, theme: () => theme };
 })();

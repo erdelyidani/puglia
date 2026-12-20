@@ -78,3 +78,7 @@ Ezek a 2. körben PIN-kód mögé kerülnek (Supabase).
 ## Lemezvadász
 
 A `records` lista (data/trip.js) bakelitboltokat tart: név, város, mely napokon esik útba (`days`), koordináta, cím, rövid leírás, nyitvatartás, telefon. A Program oldalon az adott nap alatt megjelenik a „Lemezvadászat” kártya, a térképen forgó lemez jelöli a boltot, a „Lemezboltok” gombbal pedig az összes bolt egyszerre látszik.
+
+## Retró mód
+
+A fejléc „Retro” gombja (alapból áthúzva, vagyis kikapcsolva) egy 80-as évekbeli japán hifi kinézetre vált; a választás megmarad (localStorage `puglia.retro`). A kezdőlap egy erősítő: a bal mérő az aznapi várható legmagasabb hőmérséklet, a jobb az eső esélye (indulás előtt 15 nappal előrejelzés, addig a `weather` átlaga), a kijelző a visszaszámlálás és a nap programja, a nagy gomb napot választ. PROGRAM és TÉRKÉP a kiválasztott napot nyitja, PHONO az aznapi lemezboltot, TAPE a `playlist` linket, POWER kikapcsolja a retró módot. Alatta a napok lemezborítók, a helyek kis lemezek. A többi oldalt a `css/retro.css` alakítja át. Fájlok: `js/retro.js`, `css/retro.css`, `fonts/DSEG*` (DSEG, SIL OFL).
