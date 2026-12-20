@@ -720,3 +720,23 @@ a { color: var(--sea-d); }
 .rec .mini.dark { background: var(--on-dark); color: var(--dark); }
 @media (min-width: 1024px) { .recs { grid-column: 1; } }
 @media (prefers-reduced-motion: reduce) { .vinyl.spin, .map-chip[aria-pressed="true"] .vinyl { animation: none; } }
+
+/* ---------- Euró–forint számológép ---------- */
+.calc { margin-top: 14px; }
+.calc-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+.calc-head .h3 { margin: 0; }
+.calc-model, .calc-solar { display: none; }
+.calc-lcd { margin: 12px 0 14px; padding: 14px 16px; border-radius: var(--r-md); background: var(--surface); }
+.calc-row { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+.calc-cur { font-size: 13px; font-weight: 750; letter-spacing: .06em; color: var(--muted); }
+.calc-in { font-size: 40px; font-weight: 800; letter-spacing: -.02em; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.calc-sub { margin-top: 2px; }
+.calc-out { font-size: 24px; font-weight: 750; color: var(--sea-d); font-variant-numeric: tabular-nums; }
+.calc-keys { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.calc-keys button { height: 54px; border: 0; border-radius: var(--r-sm); cursor: pointer; background: var(--surface); color: var(--ink); font-size: 22px; font-weight: 700; transition: transform .15s var(--ease); }
+.calc-keys button:active { transform: scale(.94); }
+.calc-keys .k-c { color: var(--warm); }
+.calc-keys .k-sw { grid-row: span 2; height: auto; background: var(--dark); color: var(--on-dark); font-size: 15px; }
+.calc-keys .k-0 { grid-column: span 2; }
+.calc-note { margin: 12px 0 0; }
+@media (min-width: 1024px) { .calc { max-width: 420px; } }

@@ -82,3 +82,7 @@ A `records` lista (data/trip.js) bakelitboltokat tart: név, város, mely napoko
 ## Retró mód
 
 A fejléc „Retro” gombja (alapból áthúzva, vagyis kikapcsolva) egy 80-as évekbeli japán hifi kinézetre vált; a választás megmarad (localStorage `puglia.retro`). A kezdőlap egy erősítő: a bal mérő az aznapi várható legmagasabb hőmérséklet, a jobb az eső esélye (indulás előtt 15 nappal előrejelzés, addig a `weather` átlaga), a kijelző a visszaszámlálás és a nap programja, a nagy gomb napot választ. PROGRAM és TÉRKÉP a kiválasztott napot nyitja, PHONO az aznapi lemezboltot, TAPE a `playlist` linket, POWER kikapcsolja a retró módot. Alatta a napok lemezborítók, a helyek kis lemezek. A többi oldalt a `css/retro.css` alakítja át. Fájlok: `js/retro.js`, `css/retro.css`, `fonts/DSEG*` (DSEG, SIL OFL).
+
+## Euró–forint számológép
+
+A Hasznos oldalon. Árfolyam: az EKB napi középárfolyama a Frankfurter API-ból (kulcs nélkül), tartaléknak az open.er-api.com; 6 óránként frissül, offline az utolsó letöltöttel számol (`puglia.eurhuf.v1`). Retró módban 80-as évekbeli zsebszámológép LCD-vel. Retró bekapcsolásakor relé-kattanás és kijelző-önteszt fut le.

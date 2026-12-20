@@ -34,7 +34,52 @@
       btn.setAttribute('aria-pressed', String(v));
       if (v) { build(); start(); } else stop();
     };
-    if (document.startViewTransition && !reduce) { try { document.startViewTransition(go).finished.catch(() => {}); } catch { go(); } } else go();
+    if (v) relay();
+    if (document.startViewTransition && !reduce) {
+      try { const t = document.startViewTransition(go); t.finished.catch(() => {}).then(() => { if (v) boot(); }); } catch { go(); if (v) boot(); }
+    } else { go(); if (v) boot(); }
+  }
+
+  /* ---------- bekapcsolás: relé-kattanás, kijelző-önteszt, mutatók végig a skálán ---------- */
+  let booting = false;
+  function relay() {
+    try {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      const ac = relay.ac || (relay.ac = new AC());
+      if (ac.state === 'suspended') ac.resume();
+      const t = ac.currentTime + .02;
+      // éles kattanás: rövid, szűrt zaj
+      const len = Math.floor(ac.sampleRate * .03), buf = ac.createBuffer(1, len, ac.sampleRate), d = buf.getChannelData(0);
+      for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 6);
+      const src = ac.createBufferSource(); src.buffer = buf;
+      const hp = ac.createBiquadFilter(); hp.type = 'bandpass'; hp.frequency.value = 2400; hp.Q.value = .8;
+      const g = ac.createGain(); g.gain.value = .5;
+      src.connect(hp).connect(g).connect(ac.destination); src.start(t);
+      // tompa koppanás alatta
+      const o = ac.createOscillator(), og = ac.createGain();
+      o.frequency.setValueAtTime(140, t); o.frequency.exponentialRampToValueAtTime(50, t + .08);
+      og.gain.setValueAtTime(.35, t); og.gain.exponentialRampToValueAtTime(.001, t + .12);
+      o.connect(og).connect(ac.destination); o.start(t); o.stop(t + .14);
+    } catch { /* hang nélkül is megy */ }
+    if (navigator.vibrate) navigator.vibrate([18, 40, 10]);
+  }
+  function boot() {
+    if (reduce || !built || $('#view-home').hidden) return;
+    booting = true;
+    amp.classList.add('boot');
+    // minden szegmens és jelzés kigyullad, mint az önteszten
+    ['#aDays', '#aUnit', '#aClock', '#aCity'].forEach(id => { const el = $(id); el.textContent = el.dataset.ghost; });
+    $$('.ind i', amp).forEach(i => i.classList.add('lit'));
+    $$('.led', amp).forEach(l => l.classList.add('lit'));
+    mT.set(mT.o.max); mR.set(mR.o.max);
+    setTimeout(() => { mT.set(mT.o.min); mR.set(mR.o.min); $$('.led', amp).forEach(l => l.classList.remove('lit')); }, 620);
+    setTimeout(() => {
+      booting = false;
+      amp.classList.remove('boot');
+      $$('.ind i', amp).forEach(i => i.classList.remove('lit'));
+      tick(); setDay(aDay, true);
+    }, 1350);
   }
   btn.setAttribute('aria-pressed', String(on));
   btn.addEventListener('click', () => set(!on));
@@ -221,6 +266,7 @@
     msgT = setTimeout(() => { msgT = 0; el.classList.remove('msg'); marquee(keep, true); }, 4200);
   }
   function tick() {
+    if (booting) return;
     const st = tripState();
     $('#iCount').classList.toggle('on', st.kind === 'before');
     $('#iTrip').classList.toggle('on', st.kind === 'trip');
