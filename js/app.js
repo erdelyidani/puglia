@@ -78,6 +78,7 @@
     store.set('puglia.opened', '1');
     const go = () => { reveal.hidden = true; app.hidden = false; route(true); };
     vt(go);
+    setTimeout(() => maybeInstallHint(), 2600);      // a bontás után egyszer felajánlja a kezdőképernyőt
   }
   /* Repülés Budapestről Bariba a kinyitás után, utána jön a beszállókártya */
   const E = window.EUROPE;
@@ -789,6 +790,51 @@
     else { sensorAsked = false; askSensor(); }
   });
   document.addEventListener('visibilitychange', () => { if (!document.hidden) base = null; });
+
+  /* ---------- Kezdőképernyőre tétel (Androidon a Chrome saját telepítő ablakával) ---------- */
+  const INST_KEY = 'puglia.install';
+  const isStandalone = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+  const ua = navigator.userAgent;
+  const isIOS = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  const isSamsung = /SamsungBrowser/.test(ua);
+  const isAndroid = /Android/.test(ua);
+  let deferredPrompt = null;
+  const instDlg = $('#install');
+  const istep = (n, html) => `<li><b>${n}</b><span>${html}</span></li>`;
+  const key = (ico, label) => `<span class="key"><svg aria-hidden="true"><use href="#${ico}"/></svg>${label ? ` ${label}` : ''}</span>`;
+  function instSteps() {
+    if (deferredPrompt) return '<p class="inst-note">Koppints a „Hozzáadás” gombra, aztán a megjelenő ablakban a „Telepítés”-re.</p>';
+    if (isIOS) return `<ol class="inst-steps">${istep(1, `Koppints alul a ${key('i-share', 'Megosztás')} gombra.`)}${istep(2, 'Görgess le, és válaszd: <em>Főképernyőhöz adás</em>.')}${istep(3, 'Koppints a jobb felső <em>Hozzáadás</em> gombra.')}</ol>`;
+    if (isSamsung) return `<ol class="inst-steps">${istep(1, `Koppints alul a ${key('i-burger', 'Menü')} gombra.`)}${istep(2, 'Válaszd: <em>Oldal hozzáadása ehhez</em>, majd <em>Kezdőképernyő</em>.')}${istep(3, 'Koppints a <em>Hozzáadás</em> gombra.')}</ol>`;
+    return `<ol class="inst-steps">${istep(1, `Koppints a jobb felső sarokban a ${key('i-dots')} gombra (három pötty).`)}${istep(2, 'Válaszd: <em>Hozzáadás a kezdőképernyőhöz</em> vagy <em>Alkalmazás telepítése</em>.')}${istep(3, 'Koppints a <em>Telepítés</em> gombra, és megjelenik a Puglia ikon.')}</ol>`;
+  }
+  function openInstall() {
+    $('#instBody').innerHTML = instSteps();
+    $('#instGo').hidden = !deferredPrompt;
+    if (typeof instDlg.showModal === 'function') instDlg.showModal(); else instDlg.setAttribute('open', '');
+  }
+  const closeInstall = () => { if (instDlg.open) instDlg.close(); else instDlg.removeAttribute('open'); };
+  function maybeInstallHint() {
+    if (isStandalone() || !app || app.hidden) return;
+    const st = store.get(INST_KEY);
+    if (st === 'done' || st === 'later2') return;
+    openInstall();
+  }
+  function refreshInstRow() { $('#instRow').hidden = isStandalone() || store.get(INST_KEY) === 'done'; }
+  addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferredPrompt = e; refreshInstRow(); if (instDlg.open) openInstall(); });
+  addEventListener('appinstalled', () => { store.set(INST_KEY, 'done'); deferredPrompt = null; refreshInstRow(); closeInstall(); });
+  $('#instGo').addEventListener('click', async () => {
+    if (!deferredPrompt) return;
+    deferredPrompt.prompt();
+    try { const r = await deferredPrompt.userChoice; if (r.outcome === 'accepted') { store.set(INST_KEY, 'done'); closeInstall(); } } catch { /* nem baj */ }
+    deferredPrompt = null; refreshInstRow();
+  });
+  $('#instLater').addEventListener('click', () => { store.set(INST_KEY, store.get(INST_KEY) === 'later' ? 'later2' : 'later'); closeInstall(); });
+  instDlg.addEventListener('click', e => { if (e.target === instDlg) closeInstall(); });
+  $('#instOpen').addEventListener('click', openInstall);
+  refreshInstRow();
+  // ha már egyszer elhalasztotta, a következő megnyitáskor még egyszer szól
+  if (!isStandalone() && store.get(INST_KEY) === 'later' && store.get('puglia.opened')) setTimeout(maybeInstallHint, 4000);
 
   /* ---------- Indulás ---------- */
   const splash = $('#splash');

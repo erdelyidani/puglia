@@ -45,6 +45,10 @@
       <symbol id="i-rain" viewBox="0 0 24 24"><path d="M7.5 15h9.5a4 4 0 0 0 .4-8 5.5 5.5 0 0 0-10.6 1.6A3.3 3.3 0 0 0 7.5 15Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 18l-1 2.5M13 18l-1 2.5M17 18l-1 2.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
       <symbol id="i-storm" viewBox="0 0 24 24"><path d="M7.5 15h9.5a4 4 0 0 0 .4-8 5.5 5.5 0 0 0-10.6 1.6A3.3 3.3 0 0 0 7.5 15Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="m12.5 15-2 3.5h3l-2 3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
       <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19.5h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-dots" viewBox="0 0 24 24"><circle cx="12" cy="5" r="2" fill="currentColor"/><circle cx="12" cy="12" r="2" fill="currentColor"/><circle cx="12" cy="19" r="2" fill="currentColor"/></symbol>
+      <symbol id="i-burger" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+      <symbol id="i-share" viewBox="0 0 24 24"><path d="M12 3v12m0-12-4 4m4-4 4 4M6 11H5v9h14v-9h-1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
       <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
       <symbol id="i-nav" viewBox="0 0 24 24"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11Z" fill="none" stroke="currentColor" stroke-width="1.9"/><circle cx="12" cy="10" r="2.3" fill="currentColor"/></symbol>
       <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
@@ -242,6 +246,13 @@
             </div>
             <button class="pill pill-dark pill-icon" type="button" id="offGo"><span class="pill-dot"><svg aria-hidden="true"><use href="#i-download"/></svg></span><span id="offLabel">Letöltés</span></button>
           </section>
+          <section class="card pad setting" id="instRow" hidden>
+            <div>
+              <h3 class="h3" style="margin:0 0 2px">Kezdőképernyő</h3>
+              <p class="muted small">Tedd ki az appot ikonként a telefonod kezdőképernyőjére.</p>
+            </div>
+            <button class="mini dark inst-mini" type="button" id="instOpen"><svg aria-hidden="true"><use href="#i-plus"/></svg>Hozzáadás</button>
+          </section>
           <section class="card pad setting">
             <div>
               <h3 class="h3" style="margin:0 0 2px">Térhatás</h3>
@@ -279,6 +290,19 @@
   </div>
 
   <!-- Hely részletei -->
+  <dialog class="sheet inst" id="install" aria-labelledby="instTitle">
+    <div class="inst-in">
+      <img class="inst-icon" src="icons/icon-192.png" alt="" width="84" height="84">
+      <h3 id="instTitle">Tedd a kezdőképernyőre</h3>
+      <p class="inst-lede">Így egy koppintással megnyílik, mint egy igazi alkalmazás, és térerő nélkül is működik.</p>
+      <div id="instBody"></div>
+      <div class="inst-acts">
+        <button class="pill pill-dark pill-icon" type="button" id="instGo" hidden><span class="pill-dot"><svg aria-hidden="true"><use href="#i-plus"/></svg></span>Hozzáadás</button>
+        <button class="textbtn" type="button" id="instLater">Most nem</button>
+      </div>
+    </div>
+  </dialog>
+
   <dialog class="sheet" id="sheet" aria-labelledby="sheetTitle">
     <div class="sheet-in">
       <div class="sheet-photo"><img id="sheetImg" alt="" crossorigin="anonymous"><button class="round glass sheet-x" type="button" id="sheetClose" aria-label="Bezárás"><svg><use href="#i-close"/></svg></button></div>
