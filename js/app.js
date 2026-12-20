@@ -416,6 +416,67 @@
     if (fly && window.innerWidth < 1024) $('.prog-map').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
   }
 
+
+  /* ---------- Napi idővonal: tervezett időpontok, menetidők, figyelmeztetések ---------- */
+  const BY = { walk: ['Séta', 'i-walk'], train: ['Vonat', 'i-train'], car: ['Autó', 'i-car'], taxi: ['Taxi', 'i-car'], bus: ['Busz', 'i-car'], plane: ['Repülő', 'i-plane'] };
+  const toMin = t => { if (!t) return null; const [h, m] = t.split(':').map(Number); return h * 60 + m; };
+  const hhmm = m => `${String(Math.floor(m / 60) % 24).padStart(2, '0')}:${String(Math.round(m % 60)).padStart(2, '0')}`;
+  const dur = m => m < 60 ? `${m} perc` : `${Math.floor(m / 60)} óra${m % 60 ? ` ${m % 60} perc` : ''}`;
+  const WALK_KMH = 4.5;
+  function dayPlan(d) {
+    const rows = []; let prevEnd = null, travel = 0, walk = 0, first = null, last = null;
+    d.stops.forEach((s, j) => {
+      const g = s.go || null, stay = s.stay || 0;
+      if (s.opt) { rows.push({ opt: true }); return; }
+      if (g) {
+        if (g.by !== 'plane') travel += g.min;
+        if (g.by === 'walk') walk += g.min / 60 * WALK_KMH;
+      }
+      walk += s.walk || 0;
+      const planned = toMin(s.at);
+      const arrive = prevEnd != null && g ? prevEnd + g.min : null;
+      const start = planned != null ? Math.max(planned, arrive ?? planned) : (arrive ?? 0);
+      const tight = planned != null && arrive != null && arrive > planned + 5;
+      const gap = arrive != null && planned != null ? planned - arrive : 0;
+      rows.push({ start, end: start + stay, tight, gap });
+      if (first == null) first = start - (j > 0 || !d.flight ? (g ? g.min : 0) : 0);
+      prevEnd = start + stay; last = prevEnd;
+    });
+    if (d.back) { travel += d.back.min; if (d.back.by === 'walk') walk += d.back.min / 60 * WALK_KMH; last += d.back.min; }
+    const warn = [];
+    if (walk >= 6) warn.push(['Sok gyaloglás, kényelmes cipő kell', 'walk']);
+    if (travel >= 150) warn.push([`Sok utazás: kb. ${dur(Math.round(travel / 5) * 5)}`, 'travel']);
+    if (last != null && last >= 23 * 60) warn.push([`Későn értek vissza (kb. ${hhmm(last)})`, 'late']);
+    if (rows.some(r => r.tight)) warn.push(['Szoros csatlakozás', 'tight']);
+    return { rows, first, last, travel, walk, warn };
+  }
+  function renderPlan(d, P) {
+    const el = $('#dayplan');
+    if (!P.rows.some(r => r.start != null)) { el.hidden = true; return; }
+    el.hidden = false;
+    el.innerHTML = `
+      <div class="dp-stats">
+        <span><svg aria-hidden="true"><use href="#i-clock"/></svg><b>${hhmm(P.first)}–${hhmm(P.last)}</b></span>
+        <span><svg aria-hidden="true"><use href="#i-train"/></svg>utazás <b>${dur(Math.round(P.travel / 5) * 5)}</b></span>
+        <span><svg aria-hidden="true"><use href="#i-walk"/></svg>gyaloglás <b>kb. ${P.walk.toFixed(P.walk < 10 ? 1 : 0).replace('.', ',')} km</b></span>
+      </div>
+      ${P.warn.length ? `<div class="dp-warn">${P.warn.map(([t, k]) => `<span class="w-${k}">${esc(t)}</span>`).join('')}</div>` : ''}
+      <p class="dp-note">Tervezett időpontok${d.flight ? ', a repülőjárattól függően változhatnak' : ''}. ${d.back ? `A nap végén vissza a szállásra: ${BY[d.back.by][0].toLowerCase()}, kb. ${dur(d.back.min)}.` : ''}</p>`;
+  }
+  function legHtml(s, j, d) {
+    const g = s.go;
+    if (!g || (g.by === 'plane' && !g.min && !g.note)) return '';
+    const [label, ico] = BY[g.by] || BY.walk;
+    const from = j === 0 ? (d.flight ? '' : 'A szállásról: ') : '';
+    const what = g.min ? `${label}, ${dur(g.min)}` : label;
+    return `<div class="leg leg-${g.by}"><svg aria-hidden="true"><use href="#${ico}"/></svg><span>${from}<b>${esc(what)}</b>${g.note ? ` · ${esc(g.note)}` : ''}</span></div>`;
+  }
+  function stopTime(s, r) {
+    if (s.opt) return `Kitérő · ha belefér${s.stay ? `, kb. ${dur(s.stay)}` : ''}`;
+    if (!r || r.start == null) return esc(s.time || '');
+    return `<b>${hhmm(r.start)}</b>${s.stay ? ` <span>· ${dur(s.stay)}</span>` : ''}${s.time ? ` <span>· ${esc(s.time.toLowerCase())}</span>` : ''}${r.tight ? ' <em>szoros</em>' : ''}`;
+  }
+  window.PUGLIA_PLAN = { dayPlan, hhmm };
   function renderDay(i) {
     currentDay = i;
     const d = T.days[i];
@@ -430,11 +491,14 @@
     $('#dayTitle').textContent = d.title;
     $('#daySummary').textContent = d.summary;
     const half = Math.ceil(d.stops.length / 2);
+    const P = dayPlan(d);
+    renderPlan(d, P);
     $('#stops').innerHTML = d.stops.map((s, j) => `
-      <li class="stop" data-stop="${j}" data-code="${j < half ? 'A' + (j + 1) : 'B' + (j - half + 1)}" data-side="${j === 0 ? 'A' : j === half ? 'B' : ''}">
+      <li class="stop${s.opt ? ' opt' : ''}" data-stop="${j}" data-code="${j < half ? 'A' + (j + 1) : 'B' + (j - half + 1)}" data-side="${j === 0 ? 'A' : j === half ? 'B' : ''}">
+        ${legHtml(s, j, d)}
         <button class="stop-ph" type="button" aria-label="Mutasd a térképen: ${esc(s.name)}">${img(s.photo || d.photo, '100px', { alt: '' })}<b>${j + 1}</b></button>
         <div>
-          <div class="stop-time">${esc(s.time || '')}</div>
+          <div class="stop-time">${stopTime(s, P.rows[j])}</div>
           <p class="stop-name">${esc(s.name)}</p>
           <p class="stop-text">${esc(s.text || '')}</p>
           <div class="stop-acts">

@@ -376,3 +376,22 @@ html.retro .calc-note { color: #9aa2a4; margin: 12px 2px 0; }
   .sleeve.on .srec, .prec.spin .disc { animation: none; }
   .knob i, .sleeve .srec { transition: none; }
 }
+
+/* napi idővonal retróban: kijelzősáv, a menetidők a lemez hátoldalán */
+html.retro .dayplan { position: relative; overflow: hidden; border-radius: 4px; color: #8ffff5; background: radial-gradient(140% 120% at 50% 10%, #0c1d1c, #030707 75%);
+  box-shadow: 0 1px 0 var(--eng-hi), inset 0 0 0 2px #000, inset 0 10px 24px rgba(0,0,0,.85); text-shadow: 0 0 5px rgba(110,255,245,.7); }
+html.retro .dayplan::before { content: ""; position: absolute; inset: 0; background: var(--mesh); opacity: .4; pointer-events: none; }
+html.retro .dp-stats, html.retro .dp-stats b { color: #8ffff5; }
+html.retro .dp-stats b { font-weight: 800; }
+html.retro .dp-stats span:first-child b { font-family: 'Seg7', monospace; font-weight: 400; font-size: 16px; letter-spacing: 1px; }
+html.retro .dp-stats svg { color: #8ffff5; }
+html.retro .dp-warn span { border-radius: 2px; background: none; padding: 0; color: #ffb547; text-shadow: 0 0 6px rgba(255,180,60,.7); font-size: 12px; letter-spacing: .05em; text-transform: uppercase; }
+html.retro .dp-warn span::before { content: "● "; }
+html.retro .dp-note { color: rgba(143,255,245,.6); text-shadow: none; }
+html.retro .leg { order: -1; grid-column: 1 / -1; border-bottom: 1px dashed rgba(42,38,32,.18); color: #7d725f; font-size: 12.5px; }
+html.retro .leg svg { color: #8a6a3a; }
+html.retro .leg b { color: #4a4336; }
+html.retro .stop-time b { font-size: 14px; color: #2a2620; letter-spacing: .04em; }
+html.retro .stop-time span { color: #8a6a3a; }
+html.retro .stop-time em { border-radius: 2px; background: #b3261e; color: #fff; }
+html.retro .stop.opt { box-shadow: none; opacity: .8; }

@@ -35,6 +35,10 @@
   </div>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
     <defs>
+      <symbol id="i-walk" viewBox="0 0 24 24"><circle cx="13" cy="4.5" r="1.8" fill="currentColor"/><path d="M10 21l2-6 2.5 2.5V21M8 12.5l2-4.5 3 1 2 3.5 2.5 1M12 15l-1-5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-train" viewBox="0 0 24 24"><rect x="6" y="3.5" width="12" height="13" rx="3" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M6 10.5h12M9 13.6h.1M15 13.6h.1M9 16.5 7 20.5M15 16.5l2 4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></symbol>
+      <symbol id="i-car" viewBox="0 0 24 24"><path d="M4.5 16.5v-4l1.8-4.6A2 2 0 0 1 8.2 6.6h7.6a2 2 0 0 1 1.9 1.3l1.8 4.6v4M4.5 12.5h15M4.5 16.5h15M7 16.5v2M17 16.5v2M7.5 14.5h.1M16.5 14.5h.1" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M12 7.5V12l3 2" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></symbol>
       <symbol id="i-plane" viewBox="0 0 24 24"><path d="M21 15.5v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V8.5l-8 5v2l8-2.5V18l-2 1.5V21l3.5-1 3.5 1v-1.5L13 18v-5l8 2.5Z" fill="currentColor"/></symbol>
       <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11 12 4l8 7M6.5 9.5V20h11V9.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
       <symbol id="i-route" viewBox="0 0 24 24"><path d="M6 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4Zm12-10a2 2 0 1 0 0-4 2 2 0 0 0 0 4ZM6 15V9a3 3 0 0 1 3-3h4M18 9v6a3 3 0 0 1-3 3h-4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></symbol>
@@ -267,6 +271,7 @@
             </div>
           </div>
           <div class="prog-map card"><div class="map" id="map" aria-label="Térkép"></div><button class="map-chip" id="recAll" type="button" aria-pressed="false"><span class="vinyl sm" aria-hidden="true"></span>Lemezboltok</button></div>
+          <div class="dayplan" id="dayplan"></div>
           <ol class="stops" id="stops"></ol>
           <section class="recs" id="recs" hidden></section>
         </div>

@@ -740,3 +740,22 @@ a { color: var(--sea-d); }
 .calc-keys .k-0 { grid-column: span 2; }
 .calc-note { margin: 12px 0 0; }
 @media (min-width: 1024px) { .calc { max-width: 420px; } }
+
+/* ---------- Napi idővonal ---------- */
+.dayplan { margin: 0 0 12px; padding: 14px 16px; border-radius: var(--r-lg); background: var(--card); box-shadow: var(--shadow-s); }
+.dp-stats { display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 14px; color: var(--muted); }
+.dp-stats span { display: inline-flex; align-items: center; gap: 6px; }
+.dp-stats b { color: var(--ink); font-weight: 750; }
+.dp-stats svg { width: 17px; height: 17px; color: var(--sea-d); }
+.dp-warn { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.dp-warn span { padding: 5px 11px; border-radius: 999px; font-size: 13px; font-weight: 700; background: color-mix(in srgb, var(--sun) 26%, transparent); color: var(--ink); }
+.dp-warn .w-tight { background: color-mix(in srgb, var(--warm) 22%, transparent); }
+.dp-note { margin: 10px 0 0; font-size: 13px; color: var(--muted); line-height: 1.45; }
+.leg { grid-column: 1 / -1; display: flex; align-items: flex-start; gap: 8px; margin: -2px 0 2px; padding: 0 2px 10px; border-bottom: 1px dashed var(--line); font-size: 13.5px; line-height: 1.4; color: var(--muted); }
+.leg svg { width: 17px; height: 17px; flex: none; margin-top: 1px; color: var(--sea-d); }
+.leg b { color: var(--ink); font-weight: 700; }
+.stop-time b { font-size: 15px; color: var(--ink); }
+.stop-time span { font-weight: 600; color: var(--muted); }
+.stop-time em { font-style: normal; margin-left: 4px; padding: 2px 8px; border-radius: 999px; font-size: 12px; background: color-mix(in srgb, var(--warm) 22%, transparent); color: var(--ink); }
+.stop.opt { background: transparent; box-shadow: inset 0 0 0 2px var(--line); }
+@media (min-width: 1024px) { .dayplan { grid-column: 1; } .prog-map { grid-row: 1 / span 3; } }

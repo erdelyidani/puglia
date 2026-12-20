@@ -234,7 +234,8 @@
     seg($('#aCity'), ascii(CITY[aDay]));
     $('#iDay').textContent = `${aDay + 1}. NAP`;
     $('#iSrc').textContent = w.fc ? 'ELŐREJELZÉS' : 'ÁTLAG';
-    marquee(d.stops.map(s => ascii(s.name)).join('   -   '));
+    const PP = window.PUGLIA_PLAN, PL = PP ? PP.dayPlan(d) : null;
+    marquee(d.stops.map((s, j) => { const r = PL && PL.rows[j]; return (r && r.start != null && !r.opt ? PP.hhmm(r.start) + ' ' : '') + ascii(s.name); }).join('   -   '));
     mT.set(w.t); mR.set(w.r);
     $('#mT').setAttribute('aria-label', `Várható legmagasabb hőmérséklet: ${w.t} fok`);
     $('#mR').setAttribute('aria-label', `Eső esélye: ${w.r} százalék`);

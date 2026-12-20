@@ -32,92 +32,94 @@ window.TRIP = {
     "trullók és Matera barlangvárosa. Közben borkóstolók, egy cseh sör Bariban " +
     "és esténként aperitivo a piazzán, ahogy az olaszok szokták.",
 
+  // Napi terv: at = tervezett kezdés, stay = ott töltött perc, go = odajutás az előző helyről (by: walk, train, car, taxi, plane; min: perc),
+  // walk = gyaloglás a helyszínen (km), back = út vissza a szállásra, opt = kitérő, flight = a repülő idejétől függ
   days: [
     {
       wx: { name: "Bari", lat: 41.1253, lng: 16.8667 },
-      title: "Megérkezés Bariba", photo: "bari",
+      flight: true, title: "Megérkezés Bariba", photo: "bari",
       summary: "Délelőtt landolás, délután séta az óvárosban, este egy cseh sör, aztán vonattal a szállásra.",
       stops: [
-        { time: "Délelőtt", name: "Bari repülőtér", photo: "bariSea", lat: 41.13599, lng: 16.76182,
+        { at: "11:30", stay: 30, go: { by: "plane", min: 0, note: "Leszállás, csomagok, kijárat" }, time: "Délelőtt", name: "Bari repülőtér", photo: "bariSea", lat: 41.13599, lng: 16.76182,
           text: "A reptérről vonat visz a belvárosba (Bari Centrale), onnan gyalog az óváros." },
-        { time: "Délután", name: "Szent Miklós-bazilika", photo: "bari", lat: 41.13031, lng: 16.87014,
+        { at: "12:45", stay: 45, go: { by: "train", min: 35, note: "Reptéri vonat Bari Centraléig (kb. 16–20 perc), onnan séta az óvárosba" }, walk: 1, time: "Délután", name: "Szent Miklós-bazilika", photo: "bari", lat: 41.13031, lng: 16.87014,
           text: "Itt őrzik Szent Miklós ereklyéit. Az óváros (Bari Vecchia) közepén áll, a tenger mellett." },
-        { time: "Délután", name: "Strada Arco Basso", photo: "orecchiette", lat: 41.12731, lng: 16.86711,
+        { at: "13:40", stay: 40, go: { by: "walk", min: 5 }, time: "Délután", name: "Strada Arco Basso", photo: "orecchiette", lat: 41.12731, lng: 16.86711,
           text: "Az asszonyok a házuk előtt, kis asztalokon gyúrják az orecchiettét. Vásárolni is lehet tőlük." },
-        { time: "Este", name: "Opus Pistorum, sör az óvárosban", photo: "beer", lat: 41.12824, lng: 16.87296,
+        { at: "18:00", stay: 75, go: { by: "walk", min: 5, note: "Előtte szabad délután: ebéd, séta a tengerparti sétányon" }, time: "Este", name: "Opus Pistorum, sör az óvárosban", photo: "beer", lat: 41.12824, lng: 16.87296,
           text: "Boltíves, félhomályos kocsma a Piazza Mercantile mellett (Via Re Manfredi 17), csapolt Pilsner Urquell-lel. Egy korsó, aztán irány a vonat." },
-        { time: "Este", name: "Vonattal a szállásra", photo: "monopoli", lat: 41.11770, lng: 16.86960,
+        { at: "19:30", stay: 40, go: { by: "walk", min: 15, note: "Séta a Bari Centrale állomásra" }, time: "Este", name: "Vonattal a szállásra", photo: "monopoli", lat: 41.11770, lng: 16.86960,
           text: "Bari Centrale állomásról fél-háromnegyed óra Polignanóig vagy Monopoliig." }
       ]
     },
     {
       wx: { name: "Polignano a Mare", lat: 40.9956, lng: 17.2186 },
-      title: "Polignano a Mare", photo: "polignano",
+      back: { by: "train", min: 20 }, title: "Polignano a Mare", photo: "polignano",
       summary: "Délelőtt az öböl és a sziklára épült óváros, este aperitivo a tenger fölött.",
       stops: [
-        { time: "Délelőtt", name: "Lama Monachile-öböl", photo: "polignano", lat: 40.99639, lng: 17.21813,
+        { at: "10:00", stay: 60, go: { by: "train", min: 20, note: "Vonat Monopoliból kb. 10 perc, az állomástól 10 perc séta" }, walk: 1, time: "Délelőtt", name: "Lama Monachile-öböl", photo: "polignano", lat: 40.99639, lng: 17.21813,
           text: "A két szikla közé zárt kis öböl, a város képeslapra illő látképe. A hídról a legszebb." },
-        { time: "Délelőtt", name: "Domenico Modugno szobra", photo: "modugno", lat: 40.99726, lng: 17.21712,
+        { at: "11:05", stay: 25, go: { by: "walk", min: 5 }, time: "Délelőtt", name: "Domenico Modugno szobra", photo: "modugno", lat: 40.99726, lng: 17.21712,
           text: "A „Volare” énekese Polignanóban született. A szobra a tengerre néz, széttárt karokkal." },
-        { time: "Este", name: "Séta az óvárosban és aperitivo", photo: "hero", lat: 40.9953, lng: 17.2191,
+        { at: "18:30", stay: 150, go: { by: "walk", min: 5, note: "Előtte szabad délután: strand vagy pihenő" }, walk: 1.5, time: "Este", name: "Séta az óvárosban és aperitivo", photo: "hero", lat: 40.9953, lng: 17.2191,
           text: "Fehér sikátorok, kilátóteraszok a sziklák fölött, aztán egy Spritz vagy egy pohár bor naplementekor. Vacsora valamelyik óvárosi trattoriában." }
       ]
     },
     {
       wx: { name: "Matera", lat: 40.6664, lng: 16.6043 },
-      title: "Alberobello és Matera", photo: "alberobello",
+      back: { by: "car", min: 80 }, title: "Alberobello és Matera", photo: "alberobello",
       summary: "A trullók városa borkóstolóval, aztán a sziklába vájt barlangváros. A legtöbb gyaloglás ma lesz.",
       stops: [
-        { time: "Délelőtt", name: "Alberobello, Rione Monti", photo: "alberobello", lat: 40.78321, lng: 17.23562,
+        { at: "09:30", stay: 90, go: { by: "car", min: 35, note: "Autóval vagy szervezett túrával" }, walk: 1.5, time: "Délelőtt", name: "Alberobello, Rione Monti", photo: "alberobello", lat: 40.78321, lng: 17.23562,
           text: "Több száz kúpos tetejű kőház, a trullók. UNESCO-világörökség." },
-        { time: "Délben", name: "Borkóstoló: Cantina Museo Albea", photo: "wine", lat: 40.78790, lng: 17.24176,
+        { at: "11:10", stay: 90, go: { by: "walk", min: 10 }, time: "Délben", name: "Borkóstoló: Cantina Museo Albea", photo: "wine", lat: 40.78790, lng: 17.24176,
           text: "Régi pince és bormúzeum a trullók között (Via Due Macelli 8). Kb. 1,5 óra: pince, múzeum, 3 helyi bor taralli mellé. Fejenként 25 €, előre foglalni." },
-        { time: "Délután", name: "Matera, a Sassi", photo: "matera", lat: 40.66348, lng: 16.61183,
+        { at: "14:30", stay: 180, go: { by: "car", min: 70, note: "Alberobellóból autóval kb. 1 óra 10 perc, előtte ebéd" }, walk: 3, time: "Délután", name: "Matera, a Sassi", photo: "matera", lat: 40.66348, lng: 16.61183,
           text: "Sziklába vájt házak és templomok egy szurdok oldalán. Sok a lépcső, kényelmes cipő kell." },
-        { time: "Naplemente", name: "Kilátó a Sassira (Belvedere dei Tre Archi)", photo: "materaNight", lat: 40.66681, lng: 16.60677,
+        { at: "19:30", stay: 45, go: { by: "walk", min: 15 }, time: "Naplemente", name: "Kilátó a Sassira (Belvedere dei Tre Archi)", photo: "materaNight", lat: 40.66681, lng: 16.60677,
           text: "Estére kigyúlnak a fények a barlangházakban. Ezt a látványt érdemes megvárni." }
       ]
     },
     {
       wx: { name: "Monopoli", lat: 40.9506, lng: 17.2984 },
-      title: "Monopoli és Ostuni", photo: "monopoli",
+      back: { by: "taxi", min: 15 }, title: "Monopoli és Ostuni", photo: "monopoli",
       summary: "Kikötő, lemezbolt és borkóstoló, délután a fehér város, este pugliai sör.",
       stops: [
-        { time: "Délelőtt", name: "Monopoli, régi kikötő", photo: "monopoli", lat: 40.95302, lng: 17.30404,
+        { at: "09:30", stay: 45, go: { by: "walk", min: 10 }, time: "Délelőtt", name: "Monopoli, régi kikötő", photo: "monopoli", lat: 40.95302, lng: 17.30404,
           text: "Kék halászcsónakok, várfal a tenger mellett, kávé a kikötőben." },
-        { time: "Délelőtt", name: "Disco Shop Detommaso, lemezbolt", photo: "monopoli", lat: 40.95334, lng: 17.29930,
+        { at: "10:20", stay: 40, go: { by: "walk", min: 5 }, time: "Délelőtt", name: "Disco Shop Detommaso, lemezbolt", photo: "monopoli", lat: 40.95334, lng: 17.29930,
           text: "Bakelit- és hifibolt 1986 óta, a Via Muzio Sforza 7/A alatt, pár percre a kikötőtől. Egy olasz lemez lehet az út emléke." },
-        { time: "Délben", name: "Borkóstoló: Masseria Spina", photo: "wine", lat: 40.96430, lng: 17.26923,
+        { at: "11:30", stay: 120, go: { by: "taxi", min: 10 }, time: "Délben", name: "Borkóstoló: Masseria Spina", photo: "wine", lat: 40.96430, lng: 17.26923,
           text: "18. századi tanyaház Monopoli szélén (Viale Aldo Moro 27). Egy órás séta a birtokon, utána sommelier vezeti a kóstolót, 3 pugliai bor. Kb. 40 €/fő, előre foglalni." },
-        { time: "Délután", name: "Ostuni óváros", photo: "ostuni", lat: 40.73415, lng: 17.57883,
+        { at: "16:00", stay: 150, go: { by: "train", min: 50, note: "Taxi az állomásra, vonat kb. 21 perc, Ostuniban busz vagy taxi fel a városba" }, walk: 1.5, time: "Délután", name: "Ostuni óváros", photo: "ostuni", lat: 40.73415, lng: 17.57883,
           text: "A dombra épült, hófehérre meszelt város. Rövid vonatút, naplementekor a legszebb." },
-        { time: "Este", name: "Birranova sörfőzde, Triggianello", photo: "beer", lat: 40.92665, lng: 17.16928,
+        { at: "20:00", stay: 120, go: { by: "train", min: 50, note: "Vonat vissza Monopoliba, onnan taxi kb. negyedóra" }, time: "Este", name: "Birranova sörfőzde, Triggianello", photo: "beer", lat: 40.92665, lng: 17.16928,
           text: "Pugliai kézműves sörfőzde saját sörözővel Polignano és Conversano között. Van pilsnerük (Ruffiana) és füstölt rauchbierük (Arsa). A söröző (Birreria Birranova, Via Magenta 2) este 19 órától nyit, a sörfőzde maga csak napközben. Taxival kb. negyedóra Monopoliból." }
       ]
     },
     {
       wx: { name: "Lecce", lat: 40.3515, lng: 18.175 },
-      title: "Lecce és a születésnapi vacsora", photo: "lecce",
+      back: { by: "walk", min: 10 }, title: "Lecce és a születésnapi vacsora", photo: "lecce",
       summary: "A „déli Firenze” barokk utcái, este ünnepi vacsora.",
       stops: [
-        { time: "Délelőtt", name: "Santa Croce-bazilika", photo: "lecce", lat: 40.35470, lng: 18.17292,
+        { at: "10:30", stay: 45, go: { by: "train", min: 75, note: "Vonat Monopoliból kb. 1 óra (regionálissal 1 óra 15 perc), az állomástól 15 perc séta" }, walk: 1, time: "Délelőtt", name: "Santa Croce-bazilika", photo: "lecce", lat: 40.35470, lng: 18.17292,
           text: "A lecce-i barokk csúcsa: a homlokzat minden centiméterét kőfaragások borítják." },
-        { time: "Délután", name: "Piazza Sant'Oronzo", photo: "lecce2", lat: 40.35320, lng: 18.17223,
+        { at: "11:20", stay: 90, go: { by: "walk", min: 5 }, walk: 1, time: "Délután", name: "Piazza Sant'Oronzo", photo: "lecce2", lat: 40.35320, lng: 18.17223,
           text: "A főtéren egy római amfiteátrum fele áll. A közeli cukrászdákban érdemes megkóstolni a pasticciottót." },
-        { time: "Kitérő", name: "Manduria, a Primitivo múzeuma", photo: "wine", lat: 40.40615, lng: 17.63577,
+        { at: null, stay: 150, go: { by: "car", min: 50, note: "Kitérő: Lecce-ből autóval kb. 50 perc, csak ha belefér" }, opt: true, time: "Kitérő", name: "Manduria, a Primitivo múzeuma", photo: "wine", lat: 40.40615, lng: 17.63577,
           text: "A Primitivo di Manduria hazája: föld alatti, régi pincében berendezett bormúzeum, utána kóstoló. Vonattal nehéz odajutni, csak autóval vagy szervezett túrával éri meg. Foglalni kell." },
-        { time: "Este", name: "Születésnapi vacsora", photo: "hero", lat: 40.9560, lng: 17.3010,
+        { at: "20:00", stay: 150, go: { by: "train", min: 75, note: "Vonat vissza Monopoliba, előtte pihenő" }, time: "Este", name: "Születésnapi vacsora", photo: "hero", lat: 40.9560, lng: 17.3010,
           text: "Ünnepi vacsora egy jobb étteremben, a szállás közelében. A keretből erre is jut." }
       ]
     },
     {
       wx: { name: "Bari", lat: 41.1253, lng: 16.8667 },
-      title: "Hazaút", photo: "bariSea",
+      flight: true, title: "Hazaút", photo: "bariSea",
       summary: "Vonattal vissza Bariba, aztán repülő haza.",
       stops: [
-        { time: "Délelőtt", name: "Vonat Bariba", photo: "bariSea", lat: 41.1177, lng: 16.8696,
+        { at: "10:00", stay: 40, go: { by: "walk", min: 10, note: "Séta a monopoli állomásra" }, time: "Délelőtt", name: "Vonat Bariba", photo: "bariSea", lat: 41.1177, lng: 16.8696,
           text: "Érdemes bő időt hagyni a reptérig: a vonat Bari Centraléról megy tovább a reptérre." },
-        { time: "Délután", name: "Bari repülőtér", photo: "bariSea", lat: 41.13599, lng: 16.76182,
+        { at: "11:00", stay: 120, go: { by: "train", min: 20, note: "Bari Centraléról a reptéri vonat kb. 16–20 perc. Legalább 2 órával a felszállás előtt" }, time: "Délután", name: "Bari repülőtér", photo: "bariSea", lat: 41.13599, lng: 16.76182,
           text: "Közvetlen járat Budapestre, kb. 1 óra 45 perc." }
       ]
     }

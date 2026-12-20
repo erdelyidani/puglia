@@ -86,3 +86,7 @@ A fejléc „Retro” gombja (alapból áthúzva, vagyis kikapcsolva) egy 80-as 
 ## Euró–forint számológép
 
 A Hasznos oldalon. Árfolyam: az EKB napi középárfolyama a Frankfurter API-ból (kulcs nélkül), tartaléknak az open.er-api.com; 6 óránként frissül, offline az utolsó letöltöttel számol (`puglia.eurhuf.v1`). Retró módban 80-as évekbeli zsebszámológép LCD-vel. Retró bekapcsolásakor relé-kattanás és kijelző-önteszt fut le.
+
+## Napi idővonal
+
+A megállóknál `at` (tervezett kezdés), `stay` (ott töltött perc), `go` (odajutás az előző helyről: `by` walk/train/car/taxi/plane, `min` perc, `note`), `walk` (gyaloglás a helyszínen, km); a napnál `back` (vissza a szállásra) és `flight` (a repülő idejétől függ). A Program oldal ebből számolja a nap kezdetét és végét, az utazási időt és a gyaloglást, és figyelmeztet: sok gyaloglás (≥ 6 km), sok utazás (≥ 2,5 óra), késő este (23 óra után), szoros csatlakozás (ha a menetidő miatt nem érnek oda a tervezett időre).
