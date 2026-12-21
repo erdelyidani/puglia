@@ -759,3 +759,27 @@ a { color: var(--sea-d); }
 .stop-time em { font-style: normal; margin-left: 4px; padding: 2px 8px; border-radius: 999px; font-size: 12px; background: color-mix(in srgb, var(--warm) 22%, transparent); color: var(--ink); }
 .stop.opt { background: transparent; box-shadow: inset 0 0 0 2px var(--line); }
 @media (min-width: 1024px) { .dayplan { grid-column: 1; } .prog-map { grid-row: 1 / span 3; } }
+
+/* ---------- Szállásjavaslatok ---------- */
+.lodges { margin: 4px 0 12px; border-radius: var(--r-md); background: var(--surface); }
+.lodges summary { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 48px; padding: 0 16px; cursor: pointer; list-style: none; font-weight: 750; font-size: 15px; }
+.lodges summary::-webkit-details-marker { display: none; }
+.lodges summary svg { width: 18px; height: 18px; rotate: 90deg; transition: rotate .25s var(--ease); color: var(--muted); }
+.lodges[open] summary svg { rotate: -90deg; }
+.lodges ul { list-style: none; margin: 0; padding: 0 12px 6px; display: grid; gap: 10px; }
+.lodge-budget, .lodge-src { margin: 0 16px 12px; font-size: 13px; line-height: 1.45; color: var(--muted); }
+.lodge-src { margin-top: 8px; }
+.lodge { padding: 14px; border-radius: var(--r-sm); background: var(--card); display: grid; gap: 6px; }
+.lodge-top { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+.lodge-name { margin: 0; font-weight: 780; font-size: 16px; line-height: 1.25; }
+.lodge-rate { flex: none; font-size: 13.5px; font-weight: 750; color: var(--sea-d); }
+.lodge-meta { margin: 0; font-size: 13px; color: var(--muted); }
+.lodge-why { margin: 0; font-size: 14.5px; line-height: 1.45; }
+.lodge-note { margin: 0; font-size: 13.5px; line-height: 1.4; padding: 6px 10px; border-radius: 10px; background: color-mix(in srgb, var(--sun) 22%, transparent); }
+.lodge .mini { justify-self: start; margin-top: 4px; }
+.lodge.chosen { margin: 4px 0 12px; background: var(--surface); }
+.booking .lodges { margin-top: 12px; }
+.booking .lodges p { color: var(--muted); }
+.booking .lodges .lodge-why, .booking .lodges .lodge-name, .booking .lodges .lodge-note { color: var(--ink); }
+
+.stop > .lodges, .stop > .lodge { grid-column: 1 / -1; margin: 4px 0 2px; }

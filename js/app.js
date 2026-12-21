@@ -417,6 +417,35 @@
   }
 
 
+
+  /* ---------- Szállás: a választott, vagy amíg nincs, a javaslatok ---------- */
+  function walkMin(a, b) {
+    const R = 6371, dLat = (b.lat - a.lat) * Math.PI / 180, dLng = (b.lng - a.lng) * Math.PI / 180;
+    const h = Math.sin(dLat / 2) ** 2 + Math.cos(a.lat * Math.PI / 180) * Math.cos(b.lat * Math.PI / 180) * Math.sin(dLng / 2) ** 2;
+    const km = 2 * R * Math.asin(Math.sqrt(h)) * 1.3;   // utcán kb. 30%-kal hosszabb, mint légvonalban
+    return Math.max(1, Math.round(km / 4.5 * 60));
+  }
+  const mapsQ = o => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${o.name}, ${o.addr}, Monopoli`)}`;
+  function lodgingHtml() {
+    const L = T.lodging, st = T.station;
+    if (L) return `<div class="lodge chosen"><p class="lodge-name">${esc(L.name)}</p><p class="lodge-meta">${esc(L.addr || '')}${L.checkin ? ` · bejelentkezés ${esc(L.checkin)}` : ''}</p>
+      <a class="mini" target="_blank" rel="noopener" href="${mapsQ(L)}"><svg aria-hidden="true"><use href="#i-pin"/></svg>Megnézem a térképen</a></div>`;
+    const opts = T.stayOptions || [];
+    if (!opts.length) return '';
+    return `<details class="lodges">
+      <summary>${opts.length} szállásjavaslat <svg aria-hidden="true"><use href="#i-chev"/></svg></summary>
+      ${T.stayBudget ? `<p class="lodge-budget">${esc(T.stayBudget)}</p>` : ''}
+      <ul>${opts.map(o => `
+        <li class="lodge">
+          <div class="lodge-top"><p class="lodge-name">${esc(o.name)}</p>${o.rating ? `<span class="lodge-rate" aria-label="Google-értékelés ${esc(o.rating)}, ${o.reviews} vélemény">★ ${esc(o.rating)}</span>` : ''}</div>
+          <p class="lodge-meta">${esc(o.addr)}${st ? ` · kb. ${walkMin(st, o)} perc séta az állomástól` : ''}</p>
+          <p class="lodge-why">${esc(o.why)}</p>
+          ${o.note ? `<p class="lodge-note">${esc(o.note)}</p>` : ''}
+          <a class="mini" target="_blank" rel="noopener" href="${mapsQ(o)}"><svg aria-hidden="true"><use href="#i-pin"/></svg>Képek, vélemények</a>
+        </li>`).join('')}</ul>
+      <p class="lodge-src">Értékelés: Google Térkép, 2026. december.</p>
+    </details>`;
+  }
   /* ---------- Napi idővonal: tervezett időpontok, menetidők, figyelmeztetések ---------- */
   const BY = { walk: ['Séta', 'i-walk'], train: ['Vonat', 'i-train'], car: ['Autó', 'i-car'], taxi: ['Taxi', 'i-car'], bus: ['Busz', 'i-car'], plane: ['Repülő', 'i-plane'] };
   const toMin = t => { if (!t) return null; const [h, m] = t.split(':').map(Number); return h * 60 + m; };
@@ -506,6 +535,7 @@
             <button class="mini" type="button" data-show="${j}"><svg aria-hidden="true"><use href="#i-route"/></svg>Térképen</button>
           </div>
         </div>
+        ${s.lodging ? lodgingHtml() : ''}
       </li>`).join('');
 
     renderRecs(i);
@@ -594,6 +624,7 @@
         <p class="booking-title">${esc(b.title)}</p>
         <p>${esc(b.detail)}</p>
         ${b.where ? `<p>${esc(b.where)}</p>` : ''}
+        ${b.stays ? lodgingHtml() : ''}
         ${b.done ? `<span class="status ok"><svg aria-hidden="true"><use href="#i-check"/></svg>Lefoglalva</span>` : `<span class="status todo">Még nincs lefoglalva</span>`}
       </div>
     </li>`).join('');

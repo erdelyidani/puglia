@@ -90,3 +90,7 @@ A Hasznos oldalon. Árfolyam: az EKB napi középárfolyama a Frankfurter API-b�
 ## Napi idővonal
 
 A megállóknál `at` (tervezett kezdés), `stay` (ott töltött perc), `go` (odajutás az előző helyről: `by` walk/train/car/taxi/plane, `min` perc, `note`), `walk` (gyaloglás a helyszínen, km); a napnál `back` (vissza a szállásra) és `flight` (a repülő idejétől függ). A Program oldal ebből számolja a nap kezdetét és végét, az utazási időt és a gyaloglást, és figyelmeztet: sok gyaloglás (≥ 6 km), sok utazás (≥ 2,5 óra), késő este (23 óra után), szoros csatlakozás (ha a menetidő miatt nem érnek oda a tervezett időre).
+
+## Szállás
+
+`stayOptions` (data/trip.js): szállásjavaslatok Monopoliban (név, cím, koordináta, Google-értékelés, miért jó, megjegyzés). Az 1. nap „Szállás” megállójánál (`lodging: true`) és a Foglalások szállás-tételénél (`stays: true`) lenyitható listában látszanak, az állomástól számolt sétaidővel. Foglalás után a `lodging` mezőbe kerüljön a választott (`{ name, addr, lat, lng, checkin }`), és akkor csak az látszik.

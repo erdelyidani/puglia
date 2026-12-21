@@ -20,7 +20,7 @@ window.TRIP = {
   monthLabel: "2027. május",
 
   route: { fromCode: "BUD", fromCity: "Budapest", toCode: "BRI", toCity: "Bari" },
-  base: "Monopoli vagy Polignano a Mare",
+  base: "Monopoli",
 
   // A képeslap hátoldalán lévő szöveg
   postcard:
@@ -37,19 +37,22 @@ window.TRIP = {
   days: [
     {
       wx: { name: "Bari", lat: 41.1253, lng: 16.8667 },
-      flight: true, title: "Megérkezés Bariba", photo: "bari",
-      summary: "Délelőtt landolás, délután séta az óvárosban, este egy cseh sör, aztán vonattal a szállásra.",
+      back: { by: "walk", min: 15 }, flight: true, title: "Megérkezés Bariba", photo: "bari",
+      summary: "Délelőtt landolás, vonattal Monopoliba a szállásra, lepakolás. Délután vissza Bariba az óvárosba, este egy cseh sör, aztán vonattal haza.",
       stops: [
         { at: "11:30", stay: 30, go: { by: "plane", min: 0, note: "Leszállás, csomagok, kijárat" }, time: "Délelőtt", name: "Bari repülőtér", photo: "bariSea", lat: 41.13599, lng: 16.76182,
-          text: "A reptérről vonat visz a belvárosba (Bari Centrale), onnan gyalog az óváros." },
-        { at: "12:45", stay: 45, go: { by: "train", min: 35, note: "Reptéri vonat Bari Centraléig (kb. 16–20 perc), onnan séta az óvárosba" }, walk: 1, time: "Délután", name: "Szent Miklós-bazilika", photo: "bari", lat: 41.13031, lng: 16.87014,
+          text: "A reptéri vonat Bari Centraléig visz, ott átszállás a monopoli vonatra." },
+        { at: "13:20", stay: 60, go: { by: "train", min: 80, note: "Reptéri vonat Bari Centraléig, átszállás, onnan Monopoliig (együtt kb. 1–1,5 óra), az állomástól negyedóra séta" }, lodging: true,
+          time: "Kora délután", name: "Szállás: bejelentkezés, lepakolás", photo: "monopoli", lat: 40.95100, lng: 17.30180,
+          text: "Csomagok le, egy kis pihenő, ebéd a közelben. A szállás még nincs lefoglalva, lent pár jó lehetőség Monopoli óvárosában és az állomás közelében." },
+        { at: "15:20", stay: 45, go: { by: "train", min: 55, note: "Séta az állomásra, vonat Bariba kb. 30 perc, onnan 15 perc séta az óvárosba" }, walk: 1, time: "Délután", name: "Szent Miklós-bazilika", photo: "bari", lat: 41.13031, lng: 16.87014,
           text: "Itt őrzik Szent Miklós ereklyéit. Az óváros (Bari Vecchia) közepén áll, a tenger mellett." },
-        { at: "13:40", stay: 40, go: { by: "walk", min: 5 }, time: "Délután", name: "Strada Arco Basso", photo: "orecchiette", lat: 41.12731, lng: 16.86711,
+        { at: "16:10", stay: 40, go: { by: "walk", min: 5 }, time: "Délután", name: "Strada Arco Basso", photo: "orecchiette", lat: 41.12731, lng: 16.86711,
           text: "Az asszonyok a házuk előtt, kis asztalokon gyúrják az orecchiettét. Vásárolni is lehet tőlük." },
-        { at: "18:00", stay: 75, go: { by: "walk", min: 5, note: "Előtte szabad délután: ebéd, séta a tengerparti sétányon" }, time: "Este", name: "Opus Pistorum, sör az óvárosban", photo: "beer", lat: 41.12824, lng: 16.87296,
+        { at: "18:00", stay: 75, go: { by: "walk", min: 5, note: "Előtte szabad idő: séta a tengerparti sétányon" }, time: "Este", name: "Opus Pistorum, sör az óvárosban", photo: "beer", lat: 41.12824, lng: 16.87296,
           text: "Boltíves, félhomályos kocsma a Piazza Mercantile mellett (Via Re Manfredi 17), csapolt Pilsner Urquell-lel. Egy korsó, aztán irány a vonat." },
-        { at: "19:30", stay: 40, go: { by: "walk", min: 15, note: "Séta a Bari Centrale állomásra" }, time: "Este", name: "Vonattal a szállásra", photo: "monopoli", lat: 41.11770, lng: 16.86960,
-          text: "Bari Centrale állomásról fél-háromnegyed óra Polignanóig vagy Monopoliig." }
+        { at: "19:30", stay: 35, go: { by: "walk", min: 15, note: "Séta a Bari Centrale állomásra" }, time: "Este", name: "Vonattal a szállásra", photo: "monopoli", lat: 41.11770, lng: 16.86960,
+          text: "Bari Centraléról Monopoliig kb. fél óra, onnan negyedóra séta a szállásig." }
       ]
     },
     {
@@ -125,6 +128,29 @@ window.TRIP = {
     }
   ],
 
+  // Szállás: amíg nincs lefoglalva (lodging: null), a javaslatok látszanak; foglalás után ide jön a választott
+  // { name, addr, lat, lng, checkin } és csak az látszik.
+  lodging: null,
+  station: { name: "Monopoli vasútállomás", lat: 40.95214, lng: 17.29258 },
+  stayBudget: "A keret kb. 46 000 Ft/éj (kb. 125 €), reggelivel. Mindegyik a monopoli óvárosban vagy mellette van, negyedórányi sétára az állomástól.",
+  stayOptions: [
+    { name: "B&B Palazzo Murat", addr: "Via Palestro 41", lat: 40.94975, lng: 17.30071, rating: "4,9", reviews: 135,
+      why: "A katedrálistól pár lépésre, a reggeli a tetőteraszon van, helyi termékekkel. A vendégek a házigazda ajánlásait dicsérik.",
+      note: "Bejelentkezés 13 és 19 óra között." },
+    { name: "B&B Borgo San Martino", addr: "Vico San Martino 7", lat: 40.95210, lng: 17.30276, rating: "4,8", reviews: 119,
+      why: "Családi panzió az óváros közepén, egy csendes sikátorban. Tágas, légkondis szobák, a reggeli benne van az árban.",
+      note: "" },
+    { name: "Sogno d'Epoca 1822", addr: "Via Luigi Cadorna 33", lat: 40.94959, lng: 17.30157, rating: "4,3", reviews: 210,
+      why: "Régi, felújított palota a központban, reggeli a tetőteraszon. Ingyen kisbusszal visznek az állomásra és vissza, ami bőrönddel nagy könnyebbség.",
+      note: "" },
+    { name: "Palazzo Bregante", addr: "Via Cimino 23", lat: 40.95204, lng: 17.30304, rating: "4,4", reviews: 47,
+      why: "Elegáns B&B az óvárosban, svédasztalos reggelivel a teraszon. Az egyik legjobbra értékelt szállás a városban.",
+      note: "Márványlépcső, a csomagot a vendég viszi fel: érdemes rákérdezni, van-e lift vagy földszinti szoba." },
+    { name: "Hotel Palazzo Indelli", addr: "Largo Giuseppe Garibaldi 27", lat: 40.95333, lng: 17.30315, rating: "4,4", reviews: 318,
+      why: "Igazi szálloda a régi kikötőnél, recepcióval és bőséges reggelivel. A legkényelmesebb választás.",
+      note: "Drágább: a Bookingon kb. 190 dollártól egy éj, ez a keret fölött van." }
+  ],
+
   // Helyek a kezdőlapon (kerek fotók)
   // Lemezvadász: bakelitboltok az útvonal mentén (days = mely napokon esik útba)
   records: [
@@ -165,8 +191,8 @@ window.TRIP = {
     { kind: "Repülőjegy", title: "Budapest – Bari – Budapest", done: false,
       detail: "Wizz Air vagy Ryanair, közvetlen járat. Kézipoggyásszal.",
       where: "A jegyek a légitársaság appjában lesznek." },
-    { kind: "Szállás", title: "5 éjszaka Monopoliban vagy Polignanóban", done: false,
-      detail: "Vasútállomáshoz közel, reggelivel.", where: "" },
+    { kind: "Szállás", title: "5 éjszaka Monopoliban", done: false, stays: true,
+      detail: "Az óvárosban vagy az állomás közelében, reggelivel, ingyenes lemondással.", where: "" },
     { kind: "Program", title: "Borkóstolók: Albea (Alberobello) és Masseria Spina (Monopoli)", done: false,
       detail: "Mindkettő kb. 1,5–2 óra, 3 bor helyi falatokkal.", where: "" },
     { kind: "Program", title: "Alberobello és Matera", done: false,
