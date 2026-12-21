@@ -217,6 +217,23 @@
   /* ---------- Kezdőlap ---------- */
   const blob = $('.blob');
   blob.insertAdjacentHTML('afterbegin', '<span class="notch-b" aria-hidden="true"></span>');
+  // A kivágott sarkot valódi vágással (clip-path) készítjük, nem háttérszínű takarással:
+  // így nem marad halvány kontúr a kép eredeti, lekerekített sarkánál.
+  if (window.CSS && CSS.supports('clip-path', 'path("M0 0")')) {
+    const cutNotch = () => {
+      const w = blob.clientWidth, h = blob.clientHeight; if (!w || !h) return;
+      const cs = getComputedStyle(blob), v = n => cs.getPropertyValue(n).trim();
+      const R = parseFloat(v('--r-xl')) || 44, nr = parseFloat(v('--nr')) || 30, nh = parseFloat(v('--nh')) || 64;
+      const nwRaw = v('--nw'), nw = nwRaw.endsWith('%') ? w * parseFloat(nwRaw) / 100 : parseFloat(nwRaw);
+      const f = x => Math.round(x * 10) / 10;
+      blob.style.clipPath = `path('M ${f(nw + nr)} 0 L ${f(w - R)} 0 A ${R} ${R} 0 0 1 ${f(w)} ${R} L ${f(w)} ${f(h - R)} A ${R} ${R} 0 0 1 ${f(w - R)} ${f(h)} ` +
+        `L ${R} ${f(h)} A ${R} ${R} 0 0 1 0 ${f(h - R)} L 0 ${f(nh + nr)} A ${nr} ${nr} 0 0 1 ${nr} ${f(nh)} ` +
+        `L ${f(nw - nr)} ${f(nh)} A ${nr} ${nr} 0 0 0 ${f(nw)} ${f(nh - nr)} L ${f(nw)} ${nr} A ${nr} ${nr} 0 0 1 ${f(nw + nr)} 0 Z')`;
+      blob.classList.add('clipped');
+    };
+    cutNotch();
+    if (window.ResizeObserver) new ResizeObserver(cutNotch).observe(blob); else addEventListener('resize', cutNotch);
+  }
   const heroImg = $('#heroImg');
   // Napszakhoz igazodó kép és olasz köszönés
   const SLOTS = [
