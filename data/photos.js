@@ -203,5 +203,77 @@ window.PHOTOS = {
   "lic": "CC BY-SA 2.0",
   "licUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
   "page": "https://commons.wikimedia.org/wiki/File:Pilsner_Urquell_mug.jpg"
+ },
+ "pizza": {
+  "s": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/28/Tony%27s_Napoletana_Margherita_Pizza_%285991972038%29.jpg/500px-Tony%27s_Napoletana_Margherita_Pizza_%285991972038%29.jpg",
+  "m": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/28/Tony%27s_Napoletana_Margherita_Pizza_%285991972038%29.jpg/960px-Tony%27s_Napoletana_Margherita_Pizza_%285991972038%29.jpg",
+  "l": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/28/Tony%27s_Napoletana_Margherita_Pizza_%285991972038%29.jpg/1920px-Tony%27s_Napoletana_Margherita_Pizza_%285991972038%29.jpg",
+  "w": 2640,
+  "h": 1980,
+  "cap": "Nápolyi margherita, fatüzelésű kemencéből",
+  "by": "bnilsen (Flickr)",
+  "lic": "CC BY-SA 2.0",
+  "licUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "page": "https://commons.wikimedia.org/wiki/File:Tony%27s_Napoletana_Margherita_Pizza_%285991972038%29.jpg"
+ },
+ "pizzaOven": {
+  "s": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/41/Pizza_in_Naples.jpg/500px-Pizza_in_Naples.jpg",
+  "m": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/41/Pizza_in_Naples.jpg/960px-Pizza_in_Naples.jpg",
+  "l": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/41/Pizza_in_Naples.jpg/1920px-Pizza_in_Naples.jpg",
+  "w": 2102,
+  "h": 1402,
+  "cap": "Pizzaiolo a kemence előtt",
+  "by": "Glen MacLarty (Flickr)",
+  "lic": "CC BY 2.0",
+  "licUrl": "https://creativecommons.org/licenses/by/2.0/",
+  "page": "https://commons.wikimedia.org/wiki/File:Pizza_in_Naples.jpg"
+ },
+ "cappuccino": {
+  "s": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2d/Cappuccino_for_one.JPG/500px-Cappuccino_for_one.JPG",
+  "m": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2d/Cappuccino_for_one.JPG/960px-Cappuccino_for_one.JPG",
+  "l": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2d/Cappuccino_for_one.JPG/1920px-Cappuccino_for_one.JPG",
+  "w": 2332,
+  "h": 2332,
+  "cap": "Cappuccino latte arttal",
+  "by": "Na bdiaz",
+  "lic": "CC BY-SA 4.0",
+  "licUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "page": "https://commons.wikimedia.org/wiki/File:Cappuccino_for_one.JPG"
+ },
+ "espresso": {
+  "s": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/00/Espresso_coffee.jpg/500px-Espresso_coffee.jpg",
+  "m": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/00/Espresso_coffee.jpg/960px-Espresso_coffee.jpg",
+  "l": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/00/Espresso_coffee.jpg/1920px-Espresso_coffee.jpg",
+  "w": 3000,
+  "h": 4000,
+  "cap": "Egy csésze espresso",
+  "by": "Fraapal",
+  "lic": "CC BY-SA 4.0",
+  "licUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "page": "https://commons.wikimedia.org/wiki/File:Espresso_coffee.jpg"
+ },
+ "focaccia": {
+  "s": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5d/FocacciaBarese.jpg/500px-FocacciaBarese.jpg",
+  "m": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5d/FocacciaBarese.jpg/960px-FocacciaBarese.jpg",
+  "l": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5d/FocacciaBarese.jpg/1920px-FocacciaBarese.jpg",
+  "w": 4160,
+  "h": 2336,
+  "cap": "Focaccia barese paradicsommal és olajbogyóval",
+  "by": "Elfmir",
+  "lic": "CC BY-SA 4.0",
+  "licUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "page": "https://commons.wikimedia.org/wiki/File:FocacciaBarese.jpg"
+ },
+ "pasticciotto": {
+  "s": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/52/Pasticciotto_galatina.jpg/500px-Pasticciotto_galatina.jpg",
+  "m": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/52/Pasticciotto_galatina.jpg/960px-Pasticciotto_galatina.jpg",
+  "l": "https://upload.wikimedia.org/wikipedia/commons/5/52/Pasticciotto_galatina.jpg",
+  "w": 1024,
+  "h": 768,
+  "cap": "Pasticciotto, a lecce-i krémes sütemény",
+  "by": "Calcagnile Floriano (Florixc)",
+  "lic": "CC BY-SA 3.0",
+  "licUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "page": "https://commons.wikimedia.org/wiki/File:Pasticciotto_galatina.jpg"
  }
 };

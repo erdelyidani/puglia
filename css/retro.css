@@ -249,7 +249,7 @@ html.retro[data-theme="dark"] .sel .lab.on { color: #ff6a4a; }
 
 @media (min-width: 1024px) {
   html.retro .retro-home { display: grid; grid-template-columns: 470px minmax(0, 1fr); gap: 28px; align-items: start; padding: 10px 40px 0; }
-  html.retro .amp { margin: 0; position: sticky; top: 120px; }
+  html.retro .amp { margin: 0; }
   html.retro .retro-side { border-radius: 6px; overflow: hidden; box-shadow: 0 0 0 1px #000, 0 24px 40px -24px rgba(0,0,0,.6); }
   html.retro .shelf { margin-top: 0; }
   html.retro .rack, html.retro .records { flex-wrap: wrap; overflow: visible; scroll-snap-type: none; }
@@ -264,7 +264,7 @@ html.retro .dtab img { display: none; }
 html.retro .dtab[aria-selected="true"] { color: #2a2e2f; background: var(--brush) 0 0/360px, linear-gradient(#e9ecec, #aeb3b4); translate: 0 3px; box-shadow: 0 1px 0 #6f7577, 0 2px 3px rgba(0,0,0,.3), inset 0 1px 0 #fff; }
 html.retro .dtab[aria-selected="true"]::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff6dd, #ffb52e 35%, #c47c06); box-shadow: 0 0 6px rgba(255,180,40,.9); }
 
-html.retro .prog-hero { aspect-ratio: auto; overflow: visible; background: none; box-shadow: none; color: var(--ink); border-radius: 0; }
+html.retro .prog-hero { aspect-ratio: auto; min-height: 0; overflow: visible; background: none; box-shadow: none; color: var(--ink); border-radius: 0; }
 html.retro .prog-hero::after { display: none; }
 html.retro .prog-hero img { position: relative; inset: auto; aspect-ratio: 4 / 3; height: auto; border-radius: 2px; border: 7px solid #0b0c0c; outline: 1px solid rgba(255,255,255,.6); outline-offset: 0;
   box-shadow: 0 16px 26px -16px rgba(0,0,0,.6); animation: none; }
@@ -349,7 +349,7 @@ html.retro .sheet-x { border-radius: 3px; }
 @media (min-width: 700px) { html.retro .sheet { border-radius: 6px; } }
 
 /* számológép: 80-as évekbeli zsebszámológép */
-html.retro .calc { max-width: 400px; padding: 16px 16px 14px; border-radius: 10px; color: #e9ecec;
+html.retro .calc { display: block; margin-left: auto; margin-right: auto; max-width: 400px; padding: 16px 16px 14px; border-radius: 10px; color: #e9ecec;
   background: linear-gradient(180deg, rgba(255,255,255,.08), transparent 30%), linear-gradient(#34373a, #1c1e20);
   box-shadow: 0 0 0 1px #0b0c0d, inset 0 1px 0 rgba(255,255,255,.12), 0 22px 34px -18px rgba(0,0,0,.7); }
 html.retro .calc .h3 { color: #c9cfd0; text-shadow: 0 -1px 0 #000; }

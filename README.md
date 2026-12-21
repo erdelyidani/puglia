@@ -5,10 +5,11 @@ Telefonra telepíthető webapp (PWA), offline is működik. Nincs build-lépés,
 
 ## Mi van benne
 
-- **Kicsomagolás:** elmosott Polignano-fotó, „Kinyitom” gombra kitisztul, felrepül három fotókártya, és megjelenik a beszállókártya (BUD → BRI).
+- **Kicsomagolás:** elmosott Polignano-fotó, „Kinyitom” gombra kitisztul, felrepül három városkártya és két kerek „tányér” (pizza, cappuccino), és megjelenik a beszállókártya (BUD → BRI).
 - **Az út:** nagy fotó kivágott sarokkal, kirajzolódó útvonallal; májusi idő tárcsa, helyek buborékokban (koppintásra fotós lap), a hat nap lapozható kártyákon.
 - **Program:** napok fotós fülekkel, nagy fotó a napról, térkép fotós jelölőkkel, minden helyhez „Útvonal ide” gomb (Google Térkép).
-- **Foglalások:** repülő, szállás, programok állapota.
+- **Éttermek és kávézók:** minden napra ellenőrzött hely (Google Maps: értékelés, cím, nyitvatartás): családi trattoriák, nápolyi pizza Monopoliban, caffè speciale Polignanóban, pasticciotto Leccében, focaccia Bariban. A szünnapok a szövegben vannak, mert a dátum még nem végleges.
+- **Foglalások:** repülő, szállás, asztalfoglalások, programok állapota.
 - **Hasznos:** olasz mondatok felolvasással, gyakorlati tudnivalók, linkek.
 - **Szervezés (rejtett, jelszavas):** teendőlista, költségterv és hozzájárulások, járat-összehasonlítás (Ryanair vs. Wizz Air) dátumos keresőlinkekkel, szállás- és programötletek, QR-kód az átadáshoz.
 

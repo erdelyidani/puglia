@@ -65,7 +65,9 @@
   /* ---------- Ajándék ---------- */
   const reveal = $('#reveal'), app = $('#app');
   setImg($('#rvImg'), 'hero');
-  $('#rvCards').innerHTML = ['materaNight', 'alberobello', 'lecce'].map(k => `<div class="rv-card">${img(k, '200px')}</div>`).join('');
+  // Három város álló kártyán, köztük két kerek „tányér”: pizza és cappuccino
+  $('#rvCards').innerHTML = [['materaNight', 'c1'], ['alberobello', 'c2'], ['lecce', 'c3'], ['pizza', 'round r1'], ['cappuccino', 'round r2']]
+    .map(([k, c]) => `<div class="rv-card ${c}">${img(k, '200px')}</div>`).join('');
   function showReveal() {
     reveal.classList.remove('opened', 'flying', 'landing');
     if (typeof giftSlide !== 'undefined') { giftSlide.reset(); enterSlide.reset(); }
